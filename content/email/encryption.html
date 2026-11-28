@@ -38,6 +38,8 @@
   <p>Only ever send your <strong>public</strong> key. If the text says <code>PRIVATE KEY</code> anywhere, stop: that's the part nobody else should have.</p>
 </aside>
 
+<p>Rootiest webmail and the Android app look keys up on keys.openpgp.org rather than in WKD. To be found there too, upload your public key at <a href="https://keys.openpgp.org/upload">keys.openpgp.org/upload</a> and click the confirmation link it emails you.</p>
+
 <h3>Check that it worked</h3>
 <p>With GnuPG installed, this looks your key up the same way other people's apps will:</p>
 <p><code>gpg --auto-key-locate clear,nodefault,wkd --locate-keys you@rootiest.org</code></p>
