@@ -8,8 +8,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Encrypted mail (OpenPGP) - Rootiest Mail guide</title>
-  <meta name="description" content="Publish your OpenPGP key so other people&#x27;s mail apps can find it and send you encrypted mail." />
+  <title>Encrypted mail - Rootiest Mail guide</title>
+  <meta name="description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, publish your key, and encrypt your stored mail." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Chris Laprade" />
   <meta name="color-scheme" content="light dark" />
@@ -27,15 +27,15 @@
   <meta property="og:site_name" content="Rootiest Mail guide" />
   <meta property="og:url" content="https://email.rootiest.fyi/encryption/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Encrypted mail (OpenPGP) - Rootiest Mail guide" />
-  <meta property="og:description" content="Publish your OpenPGP key so other people&#x27;s mail apps can find it and send you encrypted mail." />
+  <meta property="og:title" content="Encrypted mail - Rootiest Mail guide" />
+  <meta property="og:description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, publish your key, and encrypt your stored mail." />
   <meta property="og:image" content="https://icons.rootiest.fyi/social/mail.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Rootiest Mail: set up mail, calendars and contacts" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Encrypted mail (OpenPGP) - Rootiest Mail guide" />
-  <meta name="twitter:description" content="Publish your OpenPGP key so other people&#x27;s mail apps can find it and send you encrypted mail." />
+  <meta name="twitter:title" content="Encrypted mail - Rootiest Mail guide" />
+  <meta name="twitter:description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, publish your key, and encrypt your stored mail." />
   <meta name="twitter:image" content="https://icons.rootiest.fyi/social/mail.png" />
 </head>
 
@@ -60,20 +60,34 @@
           <li><a href="../webmail/">Webmail</a></li>
           <li><a href="../app-passwords/">App passwords</a></li>
           <li><a href="../setup/">Setting up a mail app</a></li>
+          <li><a href="../android-app/">Rootiest Mail for Android</a></li>
           <li><a href="../thunderbird/">Thunderbird</a></li>
           <li><a href="../thunderbird-android/">Thunderbird for Android</a></li>
           <li><a href="../apple/">Apple Mail</a></li>
           <li><a href="../outlook/">Outlook</a></li>
           <li><a href="../calendars-contacts/">Calendars and contacts</a></li>
           <li><a href="../addresses/">Aliases, plus and masked addresses</a></li>
-          <li><a href="../encryption/" aria-current="page">Encrypted mail (OpenPGP)</a></li>
+          <li><a href="../encryption/" aria-current="page">Encrypted mail</a></li>
           <li><a href="../help/">Getting help</a></li>
         </ol>
       </nav>
       <main id="main" class="guide">
-<h1>Encrypted mail (OpenPGP)</h1>
+<h1>Encrypted mail</h1>
 <p>OpenPGP lets people send you mail that only you can read. You have a <strong>key pair</strong>: a public key that anyone may have, and a private key that stays on your devices. Mail encrypted with your public key can only be opened with your private key.</p>
 
+<h2 id="where">Where you can use it</h2>
+<p>Encryption happens on your own device, with your private key, so each place you read mail needs a copy of the key:</p>
+<ul>
+  <li><strong>Webmail:</strong> open <strong>Settings</strong> → <strong>PGP True End-to-End</strong> and import your key. Your private key is kept in that browser, locked with a passphrase, and never sent to the server. Webmail then decrypts and checks the signatures on mail you receive, and the composer's toolbar lets you sign and encrypt what you send. Do this once in each browser you use.</li>
+  <li><strong>The <a href="../android-app/#encryption">Android app</a>:</strong> open <strong>Settings</strong> → <strong>Encryption</strong> and tap <strong>Import PGP key file</strong>.</li>
+  <li><strong><a href="../thunderbird/">Thunderbird</a></strong>, or any other app with OpenPGP built in.</li>
+</ul>
+<p>To send someone encrypted mail, you need their public key. Webmail finds it on its own when their address publishes one in a Web Key Directory, as Proton addresses and published Rootiest addresses do (<a href="#publish">below</a>). In the Android app, search <a href="https://keys.openpgp.org">keys.openpgp.org</a> for it. If neither finds it, ask the person for their public key and import it.</p>
+
+<h3 id="smime">S/MIME</h3>
+<p>S/MIME does the same job with a certificate instead of an OpenPGP key. It's common at work and schools, where the certificate usually comes from your organization. If you have one as a <code>.p12</code> or <code>.pfx</code> file, import it in webmail under <strong>Settings</strong> → <strong>S/MIME</strong>, or in the Android app under <strong>Settings</strong> → <strong>Encryption</strong>. The rest of this page is about OpenPGP.</p>
+
+<h2 id="publish">Publishing your key</h2>
 <p>The tricky part has always been getting your public key to the people who want to write to you. Rootiest Mail can publish it for you in a <strong>Web Key Directory</strong> (WKD). Once it's there, mail apps that support WKD (Proton, Thunderbird, GnuPG, Mailvelope and others) can look up your key from your address alone and encrypt to you without asking.</p>
 
 <p>This is completely optional. Nothing is published unless you ask for it, and no key is ever made for you.</p>
@@ -84,7 +98,7 @@
   <li>Your Rootiest address has to be one of the key's <strong>user IDs</strong>. It's fine if the key has other addresses on it too. Only the part for your Rootiest address gets published, so your other addresses stay private.</li>
 </ul>
 
-<h2>Publish your key</h2>
+<h3 id="publish-your-key">Publish your key</h3>
 <ol>
   <li>Export your <strong>public</strong> key as text. In Thunderbird: <strong>Tools</strong> → <strong>OpenPGP Key Manager</strong>, select your key, then <strong>File</strong> → <strong>Export Public Key(s) To File</strong>. With GnuPG: <code>gpg --armor --export you@rootiest.org</code>.</li>
   <li>Email the exported file (the one that starts with <code>-----BEGIN PGP PUBLIC KEY BLOCK-----</code>) as an attachment to <a href="mailto:register-key@rootiest.org">register-key@rootiest.org</a>. Send it <strong>from the Rootiest address the key is for</strong>: that's how I know the key really belongs to you.</li>
@@ -95,23 +109,35 @@
   <p>Only ever send your <strong>public</strong> key. If the text says <code>PRIVATE KEY</code> anywhere, stop: that's the part nobody else should have.</p>
 </aside>
 
-<h2>Check that it worked</h2>
+<p>Some apps, the Android app among them, search <a href="https://keys.openpgp.org">keys.openpgp.org</a> instead. To be found there too, upload your public key at <a href="https://keys.openpgp.org/upload">keys.openpgp.org/upload</a> and click the confirmation link it emails you.</p>
+
+<h3>Check that it worked</h3>
 <p>With GnuPG installed, this looks your key up the same way other people's apps will:</p>
 <p><code>gpg --auto-key-locate clear,nodefault,wkd --locate-keys you@rootiest.org</code></p>
 <p>If it prints your key, you're done.</p>
 
-<h2>What publishing means</h2>
+<h3>What publishing means</h3>
 <ul>
   <li>Anyone who knows your address can download your public key. That's the whole point, and it's safe: a public key can only be used to encrypt mail to you and check your signatures.</li>
-  <li>Apps that find it may start encrypting mail to you automatically. Make sure you can read encrypted mail wherever you read your mail. Webmail can't decrypt it, so you'll need Thunderbird or another OpenPGP app for those messages.</li>
+  <li>Apps that find it may start encrypting mail to you automatically. Make sure your key is in every place you read your mail (<a href="#where">above</a>). An app without it shows those messages as unreadable attachments.</li>
 </ul>
 
-<h2>Replacing or removing your key</h2>
+<h3>Replacing or removing your key</h3>
 <p>Ask on the support desk, the same way. New lookups get the change right away. Apps and servers that already fetched your old key keep their copy until they check again, each on its own schedule. So for a while some people may still encrypt to the old key.</p>
 <p>If your private key was lost or stolen, <strong>revoke</strong> it in your OpenPGP app and send the revoked public key to be published first. That's how other people's apps learn to stop using it.</p>
 
-<h2>A setting to leave alone</h2>
-<p>With <strong>Show advanced settings</strong> on, webmail's <strong>Password &amp; sign-in</strong> page has an <strong>Encryption</strong> section, where a public key can be added to turn on <strong>Encryption at rest</strong>. That's something else: it makes the server encrypt every message it stores for you. With that on, webmail and any app without your private key can't read the messages stored that way. Please leave it alone unless you've talked it over on the support desk first. To publish your key, use the steps above.</p>
+<h2 id="at-rest">Encrypting your stored mail</h2>
+<p>Publishing your key protects mail that people choose to encrypt. <strong>Encryption at rest</strong> goes further: the server encrypts every message it stores for you with your public key, as it arrives, so the copies on the server can only be read with your private key. Not even the server's administrators can read them.</p>
+<p>To turn it on, open webmail's <strong>Settings</strong> → <strong>Password &amp; sign-in</strong>, turn on <strong>Show advanced settings</strong>, and add your public key in the <strong>Encryption</strong> section.</p>
+<aside class="warning">
+  <p>Before you turn it on:</p>
+  <ul>
+    <li>Your key has to be in every place you read mail: webmail, the Android app or Thunderbird (<a href="#where">above</a>). Apps without your private key, such as Apple Mail, Outlook or Thunderbird for Android, can't read the messages stored this way.</li>
+    <li>Keep a backup of your private key and its passphrase. If you lose them, nobody can recover the mail stored while this was on.</li>
+    <li>It only encrypts mail that arrives after you turn it on. Turning it off later doesn't decrypt what's already stored.</li>
+  </ul>
+</aside>
+<p>If you're unsure whether it suits you, ask on the <a href="https://support.rootiest.dev">support desk</a> first.</p>
 
         <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../addresses/"><span>Previous</span>Aliases, plus and masked addresses</a><a class="next" href="../help/"><span>Next</span>Getting help</a></nav>
       </main>
