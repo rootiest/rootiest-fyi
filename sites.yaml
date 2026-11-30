@@ -46,6 +46,16 @@ sites:
     tags: [mail]
     repo: https://git.rootiest.dev/rootiest/rootiest-fyi
 
+  - label: apps
+    url: https://rootiest.fyi/apps/
+    title: Test the Rootiest apps
+    description: Join the testing groups and install the Rootiest Android apps from Google Play, or with Obtainium.
+    icon: icons.rootiest.fyi/color/rootiest-android.svg
+    category: Guides
+    order: 15
+    status: New
+    tags: [android, testing]
+
   - label: ssh
     url: https://git.rootiest.fyi
     title: Git over SSH

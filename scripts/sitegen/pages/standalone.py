@@ -13,13 +13,15 @@ from ..html.header import header
 
 H1 = re.compile(r"<h1[\s>]", re.I)
 H2 = re.compile(r'<h2 id="([^"]+)">(.*?)</h2>', re.S)
+IMG = re.compile(r"<img\b[^>]*>\s*", re.I)
 # Folders the hub already uses: a page with one of these names would overwrite them.
 RESERVED = {config.GUIDE_DIR, config.GO_DIR, config.PRIVACY_DIR, "assets", "icons"}
 
 
 def _toc(body):
     """The page's contents, from its <h2 id> headings, as a list beside it."""
-    items = "\n".join(f'          <li><a href="#{i}">{t}</a></li>' for i, t in H2.findall(body))
+    # a heading's text only: an icon beside it (the apps page) would be out of place in the list
+    items = "\n".join(f'          <li><a href="#{i}">{IMG.sub("", t)}</a></li>' for i, t in H2.findall(body))
     return f"""      <nav class="guide-nav" aria-label="Contents">
         <h2>Contents</h2>
         <ol>

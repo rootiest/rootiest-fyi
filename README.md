@@ -21,6 +21,7 @@ which come from [icons.rootiest.fyi](https://icons.rootiest.fyi).
 | `site/icons/`, `site/email/icons/` | The installed apps' icons, copied by hand from rootiest-icons |
 | `scripts/build.py` | Generates the pages into `site/` |
 | `scripts/check.py` | Checks `site/`: up to date, no broken links, no third-party scripts |
+| `scripts/obtainium.py` | Assembles `site/apps/rootiest-apps.json` and the one-tap Obtainium links on the apps page |
 | `scripts/sitegen/` | The generator: catalog reader, guide renderer, HTML building blocks |
 | `tests/` | Tests, with a small fixture guide in `tests/fixtures/` |
 
@@ -62,6 +63,25 @@ comments as a guide page (below). It can't be called `index.html`, or share a na
 already uses (`email`, `go`, `privacy`, `assets`, `icons`). Its links are relative to `rootiest.fyi/<slug>/`, so
 `href="../"` leads back to the hub. Give it a card in `sites.yaml` so people can find it. A long page can
 list its sections beside it: add `<!-- toc: yes -->`, and give every `<h2>` an `id`.
+
+## The apps page
+
+`content/pages/apps.html` (`rootiest.fyi/apps/`) tells testers how to get the Android apps: each app's
+Google Group, Play opt-in and install links, its releases page, and a one-tap link that adds it to
+Obtainium. `site/apps/rootiest-apps.json` holds all four phone apps in one Obtainium import file. Both
+come from the Obtainium settings each app repository keeps in `obtainium/*.json`; when those change, or an
+app is added, run:
+
+```sh
+P=~/projects
+python3 scripts/obtainium.py $P/rootiest-status-android/obtainium/rootiest-status.json \
+  $P/rootiest-notes-android/obtainium/rootiest-notes.json $P/rootiest-mail-android/obtainium/rootiest-mail.json \
+  $P/rootiest-icons-android/obtainium/rootiest-icons.json
+```
+
+It writes the import file and prints each app's one-tap link to paste into the page. The Wear OS app's
+link comes from `rootiest-status-wear.json` the same way (with `--out` pointed at a scratch file: the
+import file is for phones).
 
 ## The privacy notices
 

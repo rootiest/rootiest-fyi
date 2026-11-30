@@ -697,6 +697,21 @@ img {
   font-size: 0.925rem;
 }
 
+/* The apps page: an app's icon beside its heading, and its install links */
+.guide h2 .app-icon {
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.6rem;
+  vertical-align: -0.45rem;
+}
+
+.guide ul.app-links {
+  padding: 0.85rem 1rem 0.85rem 2.25rem;
+  border: 1px solid var(--surface0);
+  border-radius: 0.75rem;
+  background: var(--mantle);
+}
+
 /* Guide screenshots */
 .shot {
   margin: 1.5rem 0;
