@@ -1,5 +1,5 @@
 <!-- title: Rootiest Mail for Android -->
-<!-- description: Install the Rootiest Mail app on Android, sign in with RootiestID, and set up notifications, syncing and encryption. -->
+<!-- description: Install the Rootiest Mail app on Android, sign in with RootiestID, and set up notifications, syncing, encryption and App lock. -->
 <!-- order: 55 -->
 
 <p>Rootiest Mail for Android is our own app for Rootiest Mail: your mail, calendar, contacts and files in one place, the same as <a href="../webmail/">webmail</a>. On an Android phone or tablet it's the best way to use Rootiest Mail. It signs in with RootiestID, so there's no app password to make, it tells you about new mail as it arrives, and it can read and send encrypted mail.</p>
@@ -55,10 +55,21 @@
 <p>They show up under a Rootiest Mail account in Android, and changes go both ways. This replaces the DAVx⁵ setup in <a href="../calendars-contacts/">Calendars and contacts</a> if you use this app. To stop, tap <strong>Remove from this device</strong>: the copies on the phone go away, and nothing on the server changes.</p>
 
 <h2 id="encryption">Encrypted mail</h2>
-<p>The app can sign, encrypt and read OpenPGP mail. Open <strong>Settings</strong> → <strong>Encryption</strong> and import your key with <strong>Import PGP key file</strong>. Your private key stays on the phone, protected by its passphrase, and the app asks for the passphrase when it needs to unlock it.</p>
+<p>The app can sign, encrypt and read OpenPGP mail. Open <strong>Settings</strong> → <strong>Encryption</strong> and import your key with <strong>Import PGP key file</strong>. Your private key stays on the phone, protected by its passphrase.</p>
+<p>You type the passphrase once. After that, the phone keeps it in its secure hardware, and your fingerprint or face unlocks the key when the app needs it. The key then stays unlocked until you close the app. To change this, open <strong>Settings</strong> → <strong>Encryption</strong> → <strong>Unlock your keys</strong>:</p>
+<ul>
+  <li><strong>Fingerprint or face</strong> (the default): a fingerprint or face check unlocks the key. If you add a new fingerprint to the phone, Android clears the saved passphrase, and the app asks you to type it once more.</li>
+  <li><strong>With the device:</strong> the key unlocks by itself whenever the phone is unlocked. Anyone who can open the app can then read and sign with your key, so turn on <a href="#app-lock">App lock</a> with it.</li>
+  <li><strong>Type the passphrase:</strong> the passphrase is never stored, and you type it each time you open the app and need the key.</li>
+</ul>
+<p>The app signs every message you send from an address you have a key for, so recipients can tell it came from you. Turn it off for one message in its options, or for all of them under <strong>Settings</strong> → <strong>Encryption</strong> → <strong>Sign automatically</strong>.</p>
 <p>When you add a recipient, the app finds their public key on its own if their address publishes one (Proton addresses and published Rootiest addresses do), and a green lock appears next to them. Once every recipient has a key, the app turns on encryption for that message by itself. You can still turn it off in the message's options, or switch the automatic part off under <strong>Settings</strong> → <strong>Encryption</strong> → <strong>Encrypt automatically</strong>.</p>
 <p>If the app finds no key for someone, use <strong>Find a key</strong> under <strong>Settings</strong> → <strong>Encryption</strong>, or import the key they give you.</p>
 <p>With your key in the app, it can also read mail that the server <a href="../encryption/">keeps encrypted at rest</a>. To let other people find your public key, <a href="../encryption/#publish-your-key">publish it</a>.</p>
+
+<h2 id="app-lock">Locking the app</h2>
+<p>To keep the app closed to anyone who picks up your unlocked phone, open <strong>Settings</strong> → <strong>Security</strong> and turn on <strong>Lock the app</strong>. The app then asks for your fingerprint, face or screen lock each time it opens. <strong>Lock again</strong> sets how long it can sit in the background before it asks again, from <strong>Immediately</strong> to <strong>After 1 hour</strong>.</p>
+<p>App lock doesn't hide the app's preview in the recent apps view. To hide that too, turn on <strong>Block screenshots</strong> under <strong>Settings</strong> → <strong>Security</strong>.</p>
 
 <h2 id="problems">Reporting a problem</h2>
 <p>Open <strong>Settings</strong> → <strong>About</strong> and tap <strong>Report a problem</strong>. It opens a request on the <a href="https://support.rootiest.dev">support desk</a> with the app's version already filled in. See <a href="../help/">Getting help</a> for anything else.</p>
