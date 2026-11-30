@@ -23,6 +23,13 @@ class Fragment:
     order: int
     body: str          # the HTML after the header comments
     shortcut: str = ""  # the page's name in the app's shortcut menu, if it has one
+    nav: str = ""       # a shorter name for the page in a section's list of pages (its title otherwise)
+    toc: bool = False   # a single page: list its <h2 id> headings beside it
+
+    @property
+    def label(self):
+        """The page's name in a list of pages: nav if given, else the title."""
+        return self.nav or self.title
 
     @property
     def depth(self):
@@ -50,7 +57,9 @@ def read_fragment(path):
             <!-- description: One sentence. -->
             <!-- order: 10 -->
         and optionally <!-- shortcut: Name --> to list the page in the
-        installed app's shortcut menu under that (short) name.
+        installed app's shortcut menu under that (short) name, <!-- nav: Name -->
+        for a shorter name in a section's list of pages, and, on a single
+        page, <!-- toc: yes --> for a list of its <h2 id> headings beside it.
         index.html is the landing page (slug ""); any other file's slug is its
         name without .html, and must be lower-case letters, digits and hyphens.
         Raises FragmentError on a missing or malformed header.
@@ -76,8 +85,10 @@ def read_fragment(path):
     slug = "" if path.name == "index.html" else path.stem
     if slug and not SLUG.match(slug):
         raise FragmentError(f"{path}: file name must be lower-case letters, digits and hyphens")
+    if meta.get("toc", "yes") != "yes":
+        raise FragmentError(f"{path}: toc must be yes (or left out), not {meta['toc']!r}")
     return Fragment(slug, meta["title"], meta["description"], int(meta["order"]), text.strip("\n") + "\n",
-                    meta.get("shortcut", ""))
+                    meta.get("shortcut", ""), meta.get("nav", ""), "toc" in meta)
 
 
 def read_guide(folder):

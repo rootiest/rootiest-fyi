@@ -165,7 +165,7 @@ class GuideTests(unittest.TestCase):
 
 class PagesTests(unittest.TestCase):
     def test_read_pages(self):
-        self.assertEqual([p.slug for p in read_pages(FIX / "pages")], ["about"])
+        self.assertEqual([p.slug for p in read_pages(FIX / "pages")], ["about", "rules"])
         self.assertEqual(read_pages(FIX / "no-such-folder"), [])
 
     def test_refused_names(self):
@@ -186,7 +186,7 @@ class BuildTests(unittest.TestCase):
         shutil.copytree(ROOT / "site", cls.site, ignore=shutil.ignore_patterns("*.html"))
         shutil.copytree(FIX / "shots", cls.site / "email" / "shots", dirs_exist_ok=True)
         cls.args = ["--guide-content", str(FIX / "email"), "--pages-content", str(FIX / "pages"),
-                    "--shots", str(FIX / "shots")]
+                    "--privacy-content", str(FIX / "privacy"), "--shots", str(FIX / "shots")]
         subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py"), str(cls.site)] + cls.args,
                        check=True, capture_output=True)
 
@@ -201,7 +201,7 @@ class BuildTests(unittest.TestCase):
         for rel in ("index.html", "404.html", "email/index.html", "email/webmail/index.html",
                     "email/phone/index.html", "email/404.html", "email/assets/site.css",
                     "manifest.webmanifest", "email/manifest.webmanifest", "go/nvim/index.html",
-                    "about/index.html"):
+                    "about/index.html", "rules/index.html", "privacy/index.html", "privacy/app/index.html"):
             self.assertTrue((self.site / rel).is_file(), rel)
         self.assertEqual(self.read("email/assets/site.css"), (ROOT / "site/assets/site.css").read_text())
 
@@ -212,6 +212,35 @@ class BuildTests(unittest.TestCase):
         self.assertIn('<link rel="manifest" href="../manifest.webmanifest" />', html)
         self.assertIn('href="../assets/site.css"', html)
         self.assertEqual(re.findall(r'(?:href|src)="/(?!/)[^"]*"', html), [])
+
+    def test_contents_beside_a_page(self):
+        html = self.read("rules/index.html")
+        self.assertIn('<div class="wrap guide-layout">', html)
+        self.assertIn('<nav class="guide-nav" aria-label="Contents">', html)
+        self.assertIn('<li><a href="#first">First rule</a></li>', html)
+        self.assertIn('<li><a href="#second">Second rule</a></li>', html)
+        self.assertNotIn("guide-nav", self.read("about/index.html"))
+
+    def test_privacy_section(self):
+        index, app = self.read("privacy/index.html"), self.read("privacy/app/index.html")
+        self.assertIn("<title>Privacy notices - Rootiest Docs</title>", index)
+        self.assertIn('<link rel="canonical" href="https://rootiest.fyi/privacy/app/" />', app)
+        self.assertIn("<h1>Fixture app privacy policy</h1>", app)
+        self.assertIn('<nav class="guide-nav" aria-label="Privacy notices">', app)
+        self.assertIn('<li><a href="../">All notices</a></li>', app)
+        self.assertIn('<li><a href="../app/" aria-current="page">Fixture app</a></li>', app)
+        self.assertIn('<li><a href="app/">Fixture app</a></li>', index)
+        # the hub's app and layout, from two folders down; no previous/next links
+        self.assertIn('<link rel="manifest" href="../../manifest.webmanifest" />', app)
+        self.assertIn('href="../../assets/site.css"', app)
+        self.assertNotIn('class="pager"', app)
+        self.assertEqual(re.findall(r'(?:href|src)="/(?!/)[^"]*"', app), [])
+
+    def test_privacy_folder_is_reserved(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "privacy.html").write_text("<!-- title: P -->\n<!-- description: d -->\n<!-- order: 1 -->\n<p>x</p>\n")
+            with self.assertRaises(FragmentError):
+                read_pages(d)
 
     def test_check_passes_with_pending_shots(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "check.py"), "--site", str(self.site)] + self.args,

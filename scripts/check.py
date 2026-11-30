@@ -203,6 +203,7 @@ def main():
     ap.add_argument("--catalog", default=None)
     ap.add_argument("--guide-content", default=None)
     ap.add_argument("--pages-content", default=None)
+    ap.add_argument("--privacy-content", default=None)
     ap.add_argument("--shots", default=None)
     a = ap.parse_args()
     site = Path(a.site).resolve()
@@ -210,7 +211,8 @@ def main():
 
     opts = []
     for flag, val in (("--catalog", a.catalog), ("--guide-content", a.guide_content),
-                      ("--pages-content", a.pages_content), ("--shots", a.shots)):
+                      ("--pages-content", a.pages_content), ("--privacy-content", a.privacy_content),
+                      ("--shots", a.shots)):
         if val:
             opts += [flag, val]
     with tempfile.TemporaryDirectory() as tmp:

@@ -12,6 +12,8 @@ generator fits together.
 | `site/index.html` | `sites.yaml`, by `sitegen/pages/hub.py` |
 | `site/404.html`, `site/email/404.html` | `sitegen/pages/not_found.py` |
 | `site/email/index.html`, `site/email/<slug>/index.html` | `content/email/*.html`, by `sitegen/pages/guide.py` |
+| `site/<slug>/index.html` | `content/pages/<slug>.html`, by `sitegen/pages/standalone.py` (a page with `<!-- toc: yes -->` gets its `<h2 id>` headings listed beside it, as `terms` does) |
+| `site/privacy/index.html`, `site/privacy/<slug>/index.html` | `content/privacy/*.html`, by `sitegen/pages/section.py` ([privacy.md](privacy.md)) |
 | `site/email/assets/site.css` | a copy of `site/assets/site.css` |
 | `site/manifest.webmanifest`, `site/go/<label>/index.html` | `sites.yaml` and `config.py`, by `sitegen/pages/app.py` |
 | `site/email/manifest.webmanifest` | the guide's first page and `shortcut` comments, by `sitegen/pages/app.py` |

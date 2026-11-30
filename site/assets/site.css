@@ -636,7 +636,8 @@ img {
 }
 
 .guide aside,
-.guide .note {
+.guide .note,
+.guide .summary {
   max-width: none;
   margin: 1.25rem 0;
   padding: 0.9rem 1.1rem;
@@ -645,6 +646,55 @@ img {
   background: var(--mantle);
   color: var(--subtext);
   text-align: left;
+}
+
+/* Privacy notices and terms: when the page last changed, and the list of notices */
+.guide .updated {
+  margin-top: -0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.guide .summary {
+  border-left-color: var(--blue);
+}
+
+.guide .summary p {
+  margin: 0.4rem 0;
+}
+
+/* The notices are not read in order: no numbers in the list beside them */
+.guide-nav[aria-label="Privacy notices"] ol {
+  padding-left: 0;
+  list-style: none;
+}
+
+.guide ul.pages {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide ul.pages li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--surface0);
+  border-radius: 0.75rem;
+  background: var(--mantle);
+}
+
+.guide ul.pages a {
+  font-weight: 600;
+}
+
+.guide ul.pages span {
+  color: var(--subtext);
+  font-size: 0.925rem;
 }
 
 /* Guide screenshots */

@@ -1,0 +1,81 @@
+<!-- title: Rootiest Notes app privacy policy -->
+<!-- description: What the Rootiest Notes app for Android collects, why, and your rights. -->
+<!-- order: 30 -->
+<!-- nav: Rootiest Notes app -->
+
+<h1>Rootiest Notes app privacy policy</h1>
+<p class="updated">Last updated 12 November 2026</p>
+
+<p>This policy covers the Rootiest Notes app for Android (package <code>dev.rootiest.notes</code>), a modified version of the open-source app Moe Memos. The app keeps notes on a Memos server, such as <a href="https://notes.rootiest.com">notes.rootiest.com</a>, or only on your device. What Rootiest's Notes server keeps is described in the <a href="../services/#notes">services notice</a>.</p>
+
+<div class="summary">
+<p><strong>In short:</strong> the app has no ads, no analytics and no crash reporting, and it doesn't track you. It talks only to the Memos server you add. Your access token and settings stay on your device.</p>
+</div>
+
+<h2>Who is responsible</h2>
+<p>Chris Laprade, who runs Rootiest, publishes the app and is responsible for the personal data described here. If you connect the app to a Memos server someone else runs, that server's operator is responsible for what it keeps. To contact us about your data, see <a href="#contact">Contact</a>.</p>
+
+<h2>What the app does not collect</h2>
+<p>The app contains no advertising, analytics or crash-reporting code, and it doesn't collect device identifiers. It doesn't read your contacts or your photo library: it sees only the photos and files you pick to attach, and your location only when you add it to a note (below).</p>
+
+<h2>What the app collects and why</h2>
+
+<h3>Your Memos server and access token</h3>
+<p>To use a Memos server, you enter its address and an access token. The app keeps both on your device and sends the token only to that server, to read and save your notes.</p>
+<p>On a server that offers RootiestID, such as notes.rootiest.com, you can tap <strong>Use RootiestID</strong> instead of pasting a token. The app opens the RootiestID sign-in in your browser, so it never sees your RootiestID password or passkey. RootiestID sends your browser back to the app with a one-time code, which the server checks with RootiestID (as described in the <a href="../services/#rootiestid">services notice</a>). The server then gives the app an access token for this device, valid for one year, and ends the sign-in session. The token is listed in the server's settings under the name "Rootiest Notes on" and your device's model name, and you can revoke it there at any time.</p>
+<p>Otherwise you create an access token in the server's settings and paste it in. You can also choose a client certificate stored in Android's certificate store: the app keeps only its name, and the key stays with Android. Removing the account in the app deletes its token and the copy of its notes, and if the app made that token with RootiestID, it also revokes it on the server. You can revoke any token on the server at any time.</p>
+
+<h3>Your notes</h3>
+<p>The app sends the notes you write, and the photos and files you attach, to your Memos server, and keeps a copy of your notes on your device so it can show them quickly. With a local account, notes stay only on your device, unless you export them to a file you choose.</p>
+
+<h3>Location (optional)</h3>
+<p>If you add your location to a note, the app asks Android for one location fix, with your permission, and saves the coordinates with that note, on your server or your device. It doesn't use your location for anything else, and it doesn't check it in the background. You can type a place or coordinates instead, or refuse the permission.</p>
+
+<h3>Images from other websites</h3>
+<p>If a note contains an image link to another website, the app loads that image from that website, which sees your IP address as with any web request. Your access token is never sent to other websites.</p>
+
+<h3>Home-screen widgets</h3>
+<p>The widgets show your notes on your home screen. They refresh about every 30 minutes, which may fetch your notes from your server.</p>
+
+<h3>On your device</h3>
+<p>The app stores your accounts and access tokens, a copy of your notes, and your settings (such as app lock and colors). All of this stays on your device. It's deleted when you remove the account, clear the app's data or uninstall it. App lock uses Android's own fingerprint, face or screen-lock check, and the app never sees your fingerprint or face.</p>
+
+<h3>Reporting a problem</h3>
+<p>Settings &gt; About has a link to report a problem on the <a href="../support/">support desk</a>. It opens a ticket form in your browser, and nothing is sent until you submit it.</p>
+
+<h3>Permissions</h3>
+<ul>
+<li><strong>Internet and network state:</strong> to reach your Memos server and know when you're offline.</li>
+<li><strong>Local network:</strong> to reach a Memos server on your home network.</li>
+<li><strong>Location</strong> (requested only when you add your location, and you can refuse): to add where you are to a note.</li>
+<li><strong>Biometrics:</strong> for the optional app lock.</li>
+</ul>
+
+<h2>Google Play</h2>
+<p>If you install the app from Google Play, Google handles the download, updates and any data it collects as part of that, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Google gives us only aggregated statistics, such as install counts and crash rates, which don't identify you.</p>
+
+<h2>Legal basis</h2>
+<p>For users in the EU, UK and similar jurisdictions: the app processes data to provide the features you use (GDPR Article 6(1)(b)), and your location only with your consent (Article 6(1)(a)), which you can withdraw by turning off the permission.</p>
+
+<h2>Where the data is kept</h2>
+<p>Your notes are kept on the Memos server you use. Rootiest's servers are in the United States: where they are, and how long they keep data, is set out in the <a href="../services/">services notice</a>. Data the app keeps on your device stays there.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live, you may have the right to:</p>
+<ul>
+<li>ask what personal data we hold about you and get a copy;</li>
+<li>have it corrected or deleted;</li>
+<li>object to or restrict how we use it;</li>
+<li>complain to your local data protection authority.</li>
+</ul>
+<p>You can delete everything the app stores by removing your accounts and uninstalling it. Notes on your server stay there until you delete them. To ask about data on Rootiest's servers, <a href="#contact">contact us</a>.</p>
+
+<h2>Children</h2>
+<p>The app is not aimed at children, and we don't knowingly collect data from them.</p>
+
+<h2>Changes</h2>
+<p>If what the app collects changes, we'll update this policy and the date at the top.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Open a request on the support desk under <strong>Privacy &amp; Data Request</strong>: <a href="https://support.rootiest.dev/new?category=privacy">support.rootiest.dev/new?category=privacy</a> (sign in with RootiestID).</p>
+<p>No RootiestID? Use the email form at <a href="https://support.rootiest.dev/guest">support.rootiest.dev/guest</a>, choose <strong>General Questions</strong>, and say it's a privacy request.</p>
