@@ -13,6 +13,7 @@ which come from [icons.rootiest.fyi](https://icons.rootiest.fyi).
 |---|---|
 | `sites.yaml` | The catalog: every site on the hub, with its title, description, icon and category |
 | `content/email/` | The Mail guide's pages, as HTML fragments |
+| `content/pages/` | Single pages on the hub, such as `backups.html` at `rootiest.fyi/backups/` |
 | `site/` | The web root. Everything in it is published, nothing outside it is |
 | `site/assets/site.css` | Styles: Catppuccin Latte (light) and Mocha (dark), following the system setting |
 | `site/email/shots/` | The guide's screenshots, added by hand |
@@ -51,6 +52,14 @@ redirects to them, because a shortcut must stay inside the app's own site.
 
 Every site on `rootiest.fyi` should be in the catalog. A check in the private infrastructure repo compares
 it with the list of `.fyi` sites there and reports any that are missing.
+
+## Single pages on the hub
+
+A page that belongs to no guide goes in `content/pages/<slug>.html` and is published at
+`rootiest.fyi/<slug>/`, with the hub's header and footer. It's a fragment with the same three header
+comments as a guide page (below). It can't be called `index.html`, or share a name with a folder the hub
+already uses (`email`, `go`, `assets`, `icons`). Its links are relative to `rootiest.fyi/<slug>/`, so
+`href="../"` leads back to the hub. Give it a card in `sites.yaml` so people can find it.
 
 ## Writing the Mail guide
 

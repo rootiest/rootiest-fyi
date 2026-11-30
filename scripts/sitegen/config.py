@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 CATALOG = ROOT / "sites.yaml"
 GUIDE_CONTENT = ROOT / "content" / "email"
+# Single pages on the hub: content/pages/<slug>.html is published at HUB_URL/<slug>/.
+PAGES_CONTENT = ROOT / "content" / "pages"
 SITE = ROOT / "site"
 
 HUB_URL = "https://rootiest.fyi"
