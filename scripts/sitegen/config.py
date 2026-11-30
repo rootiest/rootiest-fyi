@@ -8,6 +8,11 @@ CATALOG = ROOT / "sites.yaml"
 GUIDE_CONTENT = ROOT / "content" / "email"
 # Single pages on the hub: content/pages/<slug>.html is published at HUB_URL/<slug>/.
 PAGES_CONTENT = ROOT / "content" / "pages"
+# The privacy notices, a section of the hub: content/privacy/index.html at HUB_URL/privacy/, <slug>.html at
+# HUB_URL/privacy/<slug>/.
+PRIVACY_CONTENT = ROOT / "content" / "privacy"
+PRIVACY_DIR = "privacy"
+PRIVACY_TITLE = "Privacy notices"
 SITE = ROOT / "site"
 
 HUB_URL = "https://rootiest.fyi"
@@ -58,7 +63,8 @@ FOOTER_LINKS = [
     (HOME_URL + "/services/", "Services"),
     (STATUS_URL + "/", "Status"),
     (SUPPORT_URL + "/", "Support"),
-    (HOME_URL + "/privacy/", "Privacy"),
+    (HUB_URL + "/privacy/", "Privacy"),
+    (HUB_URL + "/terms/", "Terms"),
     (SOURCE_URL, "Source"),
 ]
 

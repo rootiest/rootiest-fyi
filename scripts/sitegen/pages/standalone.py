@@ -12,8 +12,21 @@ from ..html.head import head
 from ..html.header import header
 
 H1 = re.compile(r"<h1[\s>]", re.I)
+H2 = re.compile(r'<h2 id="([^"]+)">(.*?)</h2>', re.S)
 # Folders the hub already uses: a page with one of these names would overwrite them.
-RESERVED = {config.GUIDE_DIR, config.GO_DIR, "assets", "icons"}
+RESERVED = {config.GUIDE_DIR, config.GO_DIR, config.PRIVACY_DIR, "assets", "icons"}
+
+
+def _toc(body):
+    """The page's contents, from its <h2 id> headings, as a list beside it."""
+    items = "\n".join(f'          <li><a href="#{i}">{t}</a></li>' for i, t in H2.findall(body))
+    return f"""      <nav class="guide-nav" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+{items}
+        </ol>
+      </nav>
+"""
 
 
 def read_pages(folder):
@@ -51,8 +64,9 @@ def build(content=None):
         Build one page per fragment in CONTENT (config.PAGES_CONTENT by
         default): <slug>.html becomes <slug>/index.html on the hub, with the
         hub's header and footer, the fragment (with an <h1> from its title
-        unless it has its own) and the Rootiest Docs app manifest. Links the
-        layout adds are relative, one folder up.
+        unless it has its own) and the Rootiest Docs app manifest. A page
+        with <!-- toc: yes --> lists its <h2 id> headings beside it. Links
+        the layout adds are relative, one folder up.
     EXAMPLE
         pages = standalone.build()
     """
@@ -65,7 +79,8 @@ def build(content=None):
                      "../", config.HUB_IMAGE, config.HUB_IMAGE_ALT, config.HUB_TITLE,
                      manifest="../manifest.webmanifest", app_name=config.HUB_APP_NAME)
                 + header(config.HUB_TITLE, "../", "../favicon.svg", [("../", "All docs")] + config.NAV[1:])
-                + f'\n  <div class="wrap page-layout">\n      <main id="main" class="guide">\n{body}      </main>\n  </div>\n\n'
+                + (f'\n  <div class="wrap guide-layout">\n{_toc(body)}' if page.toc else '\n  <div class="wrap page-layout">\n')
+                + f'      <main id="main" class="guide">\n{body}      </main>\n  </div>\n\n'
                 + footer())
         out[f"{page.slug}/index.html"] = html
     return out

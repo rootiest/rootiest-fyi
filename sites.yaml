@@ -131,6 +131,22 @@ sites:
     category: Help
     order: 20
 
+  - label: privacy
+    url: https://rootiest.fyi/privacy/
+    title: Privacy notices
+    description: What each Rootiest service and app collects about you, why, and how to ask about your data.
+    icon: icons.rootiest.fyi/color/rootiest-privacy.svg
+    category: Help
+    order: 40
+
+  - label: terms
+    url: https://rootiest.fyi/terms/
+    title: Terms of Service
+    description: The rules for using rootiest.com and every service Rootiest runs.
+    icon: icons.rootiest.fyi/color/rootiest-terms.svg
+    category: Help
+    order: 50
+
   - label: backups
     url: https://rootiest.fyi/backups/
     title: Backups and reliability

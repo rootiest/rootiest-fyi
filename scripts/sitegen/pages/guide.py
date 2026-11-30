@@ -20,14 +20,14 @@ def _href(page, target):
     return (up + target.path) or "./"
 
 
-def _nav(pages, current):
-    """The list of every guide page, the current one marked."""
+def _nav(pages, current, heading="In this guide", label="Guide pages"):
+    """The list of every page of a guide or section, the current one marked."""
     mark = ' aria-current="page"'
     items = "\n".join(
-        f'          <li><a href="{_href(current, p)}"{mark if p is current else ""}>{escape(p.title)}</a></li>'
+        f'          <li><a href="{_href(current, p)}"{mark if p is current else ""}>{escape(p.label)}</a></li>'
         for p in pages)
-    return f"""      <nav class="guide-nav" aria-label="Guide pages">
-        <h2>In this guide</h2>
+    return f"""      <nav class="guide-nav" aria-label="{label}">
+        <h2>{heading}</h2>
         <ol>
 {items}
         </ol>
