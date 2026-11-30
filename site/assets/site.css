@@ -499,6 +499,12 @@ img {
   padding-top: 2rem;
 }
 
+/* A single page on the hub: the guide's text styles, one column */
+.page-layout {
+  max-width: 48rem;
+  padding-top: 2rem;
+}
+
 .guide-nav {
   padding: 1rem 1.25rem;
   border: 1px solid var(--surface0);

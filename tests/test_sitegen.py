@@ -23,6 +23,7 @@ from sitegen.catalog.load import load  # noqa: E402
 from sitegen.catalog.parse import CatalogError, parse  # noqa: E402
 from sitegen.guide.fragments import FragmentError, read_fragment  # noqa: E402
 from sitegen.guide.shots import ShotError, dark_name, render_shots  # noqa: E402
+from sitegen.pages.standalone import read_pages  # noqa: E402
 
 try:
     import yaml
@@ -162,6 +163,19 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(render_shots(fig, 0, FIX / "shots"), (fig, []))
 
 
+class PagesTests(unittest.TestCase):
+    def test_read_pages(self):
+        self.assertEqual([p.slug for p in read_pages(FIX / "pages")], ["about"])
+        self.assertEqual(read_pages(FIX / "no-such-folder"), [])
+
+    def test_refused_names(self):
+        for name in ("index.html", "email.html", "go.html", "assets.html"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as d:
+                (Path(d) / name).write_text("<!-- title: X -->\n<!-- description: X. -->\n<!-- order: 1 -->\n<p>x</p>\n")
+                with self.assertRaises(FragmentError):
+                    read_pages(d)
+
+
 class BuildTests(unittest.TestCase):
     """Build the whole site with the fixture guide and run check.py on it."""
 
@@ -171,7 +185,8 @@ class BuildTests(unittest.TestCase):
         cls.site = Path(cls.tmp) / "site"
         shutil.copytree(ROOT / "site", cls.site, ignore=shutil.ignore_patterns("*.html"))
         shutil.copytree(FIX / "shots", cls.site / "email" / "shots", dirs_exist_ok=True)
-        cls.args = ["--guide-content", str(FIX / "email"), "--shots", str(FIX / "shots")]
+        cls.args = ["--guide-content", str(FIX / "email"), "--pages-content", str(FIX / "pages"),
+                    "--shots", str(FIX / "shots")]
         subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py"), str(cls.site)] + cls.args,
                        check=True, capture_output=True)
 
@@ -185,9 +200,18 @@ class BuildTests(unittest.TestCase):
     def test_outputs(self):
         for rel in ("index.html", "404.html", "email/index.html", "email/webmail/index.html",
                     "email/phone/index.html", "email/404.html", "email/assets/site.css",
-                    "manifest.webmanifest", "email/manifest.webmanifest", "go/nvim/index.html"):
+                    "manifest.webmanifest", "email/manifest.webmanifest", "go/nvim/index.html",
+                    "about/index.html"):
             self.assertTrue((self.site / rel).is_file(), rel)
         self.assertEqual(self.read("email/assets/site.css"), (ROOT / "site/assets/site.css").read_text())
+
+    def test_hub_page(self):
+        html = self.read("about/index.html")
+        self.assertIn("<title>About - Rootiest Docs</title>", html)
+        self.assertIn("<h1>About</h1>", html)
+        self.assertIn('<link rel="manifest" href="../manifest.webmanifest" />', html)
+        self.assertIn('href="../assets/site.css"', html)
+        self.assertEqual(re.findall(r'(?:href|src)="/(?!/)[^"]*"', html), [])
 
     def test_check_passes_with_pending_shots(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "check.py"), "--site", str(self.site)] + self.args,

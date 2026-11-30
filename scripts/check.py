@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Check the built site in site/.
 
-Usage: python3 scripts/check.py [--online] [--site DIR] [--catalog FILE] [--guide-content DIR] [--shots DIR]
+Usage: python3 scripts/check.py [--online] [--site DIR] [--catalog FILE] [--guide-content DIR]
+                               [--pages-content DIR] [--shots DIR]
 
 Fails (exit 1) when:
   - site/ is not what scripts/build.py generates (someone edited output by hand,
@@ -201,13 +202,15 @@ def main():
     ap.add_argument("--site", default=str(config.SITE))
     ap.add_argument("--catalog", default=None)
     ap.add_argument("--guide-content", default=None)
+    ap.add_argument("--pages-content", default=None)
     ap.add_argument("--shots", default=None)
     a = ap.parse_args()
     site = Path(a.site).resolve()
     problems = []
 
     opts = []
-    for flag, val in (("--catalog", a.catalog), ("--guide-content", a.guide_content), ("--shots", a.shots)):
+    for flag, val in (("--catalog", a.catalog), ("--guide-content", a.guide_content),
+                      ("--pages-content", a.pages_content), ("--shots", a.shots)):
         if val:
             opts += [flag, val]
     with tempfile.TemporaryDirectory() as tmp:

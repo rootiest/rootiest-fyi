@@ -3,10 +3,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Generate rootiest.fyi into site/ (or the directory given).
 
-Usage: python3 scripts/build.py [OUTPUT_DIR] [--catalog FILE] [--guide-content DIR] [--shots DIR]
+Usage: python3 scripts/build.py [OUTPUT_DIR] [--catalog FILE] [--guide-content DIR] [--pages-content DIR]
+                               [--shots DIR]
 
   site/index.html           the hub, from sites.yaml
   site/404.html             the hub's not-found page
+  site/<slug>/              single pages on the hub, from content/pages/<slug>.html
   site/email/...            the Rootiest Mail guide, from content/email/*.html
   site/email/404.html       the guide's not-found page
   site/manifest.webmanifest   the Rootiest Docs app, with shortcuts from sites.yaml
@@ -29,12 +31,13 @@ from sitegen import config  # noqa: E402
 from sitegen.catalog.parse import CatalogError  # noqa: E402
 from sitegen.guide.fragments import FragmentError  # noqa: E402
 from sitegen.guide.shots import ShotError, dark_name  # noqa: E402
-from sitegen.pages import app, guide, hub, not_found  # noqa: E402
+from sitegen.pages import app, guide, hub, not_found, standalone  # noqa: E402
 
 
-def generate(catalog=None, guide_content=None, shots=None):
+def generate(catalog=None, guide_content=None, shots=None, pages_content=None):
     """Return ({relative path: text}, pending shots) for every generated file."""
     files = dict(hub.build(catalog))
+    files.update(standalone.build(pages_content))
     pages, pending = guide.build(guide_content, Path(shots) if shots else None)
     files.update(pages)
     files.update(not_found.build(with_guide=bool(pages)))
@@ -50,10 +53,11 @@ def main():
     ap.add_argument("out", nargs="?", default=str(config.SITE))
     ap.add_argument("--catalog", default=None)
     ap.add_argument("--guide-content", default=None)
+    ap.add_argument("--pages-content", default=None)
     ap.add_argument("--shots", default=None, help="screenshot folder (default site/email/shots)")
     a = ap.parse_args()
     try:
-        files, pending = generate(a.catalog, a.guide_content, a.shots)
+        files, pending = generate(a.catalog, a.guide_content, a.shots, a.pages_content)
     except (CatalogError, FragmentError, ShotError) as e:
         print(f"build.py: {e}", file=sys.stderr)
         sys.exit(1)

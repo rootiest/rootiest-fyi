@@ -130,3 +130,12 @@ sites:
     icon: icons.rootiest.fyi/color/rootiest-support.svg
     category: Help
     order: 20
+
+  - label: backups
+    url: https://rootiest.fyi/backups/
+    title: Backups and reliability
+    description: How your data is kept safe, and what happens to each service when a server goes down.
+    icon: icons.rootiest.fyi/color/rootiest-sync.svg
+    category: Help
+    order: 30
+    status: New
