@@ -56,7 +56,7 @@
 <h3 id="mail-encryption">Encryption</h3>
 <ul>
   <li><strong>OpenPGP and S/MIME in webmail.</strong> Read, sign and encrypt mail right in the browser. Your private key stays in that browser, locked with your passphrase, and never reaches the server.</li>
-  <li><strong>Your key, published for you.</strong> Ask, and your public key goes in our <a href="../email/encryption/#publish">Web Key Directory</a>, so Proton, Thunderbird and other apps find it from your address alone and encrypt to you automatically. Only the part for your Rootiest address is published.</li>
+  <li><strong>Your key, published for you.</strong> Email your public key from your own address, and within minutes it's in our <a href="../email/encryption/#publish">Web Key Directory</a>, so Proton, Thunderbird and other apps find it from your address alone and encrypt to you automatically. Only the part for your Rootiest address is published.</li>
   <li><strong>Encryption at rest.</strong> Turn it on and the server encrypts every message it stores for you with your public key as it arrives. After that, not even the server's administrators can read your stored mail.</li>
   <li><strong>Encrypted on the way.</strong> Mail travels encrypted between servers whenever the other side allows it. Our server checks the other side's MTA-STS and DANE records, so mail to domains that ask for encryption can't be quietly downgraded. Other servers can do the same for mail to us: we publish both.</li>
 </ul>
