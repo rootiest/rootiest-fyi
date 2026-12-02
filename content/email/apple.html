@@ -1,10 +1,41 @@
 <!-- title: Apple Mail -->
-<!-- description: Set up Rootiest Mail, calendars and contacts on an iPhone, iPad or Mac. -->
+<!-- description: Set up Rootiest Mail, calendars and contacts on an iPhone, iPad or Mac, with one Exchange account or with IMAP. -->
 <!-- order: 80 -->
 
-<p>Apple's apps can't find the Rootiest Mail settings on their own, so you'll type in the server name once. It only takes a minute. Before you start, <a href="../app-passwords/">make an app password</a> for the device.</p>
+<p>Before you start, <a href="../app-passwords/">make an app password</a> for the device.</p>
 
-<h2 id="iphone">iPhone and iPad</h2>
+<p>On an iPhone or iPad there are two ways to set things up:</p>
+<ul>
+  <li><strong><a href="#exchange">Exchange</a></strong>: one account brings in your mail, calendars and contacts, and new mail and changes show up right away. It's new on Rootiest Mail, so it's still being tested.</li>
+  <li><strong><a href="#iphone">IMAP</a></strong>: the long-standing way, with a separate account each for mail, calendars and contacts.</li>
+</ul>
+<p>Pick one. Setting up both brings everything in twice.</p>
+
+<h2 id="exchange">iPhone and iPad with Exchange</h2>
+<ol>
+  <li>Open <strong>Settings</strong> → <strong>Apps</strong> → <strong>Mail</strong> → <strong>Mail Accounts</strong> → <strong>Add Account</strong>. (On iOS 17 and older it's <strong>Settings</strong> → <strong>Mail</strong> → <strong>Accounts</strong> → <strong>Add Account</strong>.)</li>
+  <li>Tap <strong>Microsoft Exchange</strong>.</li>
+  <li>Enter your <strong>Email</strong> (<code>you@rootiest.org</code>) and a <strong>Description</strong> like <em>Rootiest Mail</em>. Tap <strong>Next</strong>.</li>
+  <li>When it asks whether to sign in with Microsoft, tap <strong>Configure Manually</strong>. Your account isn't a Microsoft one.</li>
+  <li>Enter your app password and tap <strong>Next</strong>. It finds the server by itself.</li>
+  <li>If it asks for more details instead, set <strong>Server</strong> to <code>mail.rootiest.dev</code> and <strong>Username</strong> to your full address, then tap <strong>Next</strong>.</li>
+  <li>Leave <strong>Mail</strong>, <strong>Contacts</strong> and <strong>Calendars</strong> switched on, and tap <strong>Save</strong>.</li>
+</ol>
+
+<h3>Make it your default calendar</h3>
+<p>New events go to your iPhone's default calendar, which is usually iCloud. Events saved there never reach Rootiest Mail, so they won't show up in webmail or on your other devices. To fix it, open <strong>Settings</strong> → <strong>Apps</strong> → <strong>Calendar</strong> → <strong>Default Calendar</strong> and pick the calendar under your Rootiest account. You can also choose the calendar on each event, under <strong>Calendar</strong>.</p>
+
+<h3>Good to know</h3>
+<ul>
+  <li><strong>Replying to invitations:</strong> if you accept an invitation and the person who sent it still sees no answer, open the Calendar app and pull down to refresh. That sends any reply that's still waiting.</li>
+  <li><strong>Automatic replies:</strong> set them up in the account's settings, under <strong>Settings</strong> → <strong>Apps</strong> → <strong>Mail</strong> → <strong>Mail Accounts</strong> → your Rootiest account → <strong>Automatic Reply</strong>. It's the same setting as the out-of-office reply in webmail.</li>
+  <li><strong>Encrypted mail:</strong> Apple Mail can't open OpenPGP messages. If you've turned on <a href="../encryption/#at-rest">encryption at rest</a> with an OpenPGP key, your mail shows up as an <code>encrypted.asc</code> attachment. Read it in webmail, the Android app or Thunderbird instead.</li>
+  <li>If something doesn't sync, <a href="../help/">let us know</a>. Exchange support is still being tested, and reports help.</li>
+</ul>
+
+
+<h2 id="iphone">iPhone and iPad with IMAP</h2>
+<p>Apple's apps can't find these settings on their own, so you'll type in the server name once. It only takes a minute.</p>
 <ol>
   <li>Open <strong>Settings</strong> → <strong>Apps</strong> → <strong>Mail</strong> → <strong>Mail Accounts</strong> → <strong>Add Account</strong>. (On iOS 17 and older it's <strong>Settings</strong> → <strong>Mail</strong> → <strong>Accounts</strong> → <strong>Add Account</strong>.)</li>
   <li>Tap <strong>Other</strong>, then <strong>Add Mail Account</strong>.</li>
