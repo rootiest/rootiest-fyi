@@ -152,17 +152,45 @@
 <p>If your private key was lost or stolen, <strong>revoke</strong> it in your OpenPGP app and send the revoked public key the same way, before anything else. That's how other people's apps learn to stop using it.</p>
 
 <h2 id="at-rest">Encrypting your stored mail</h2>
-<p>Publishing your key protects mail that people choose to encrypt. <strong>Encryption at rest</strong> goes further: the server encrypts every message it stores for you with your public key, as it arrives, so the copies on the server can only be read with your private key. Not even the server's administrators can read them.</p>
-<p>To turn it on, open webmail's <strong>Settings</strong> → <strong>Password &amp; sign-in</strong>, turn on <strong>Show advanced settings</strong>, and add your public key in the <strong>Encryption</strong> section.</p>
+<p>Publishing your key protects mail that people choose to encrypt. <strong>Also encrypt my stored mail</strong> goes further: the server encrypts each new message with your public key before it stores it, including mail that arrives unencrypted, so the copy on the server only opens with your private key. Not even the server's administrators can read what's inside. The subject, the sender and the recipients stay readable, so your mail list still shows who wrote and what about.</p>
+<p>It's off unless you turn it on, and it's never part of setting up encryption. You can turn it on once you have a key in webmail or the Android app.</p>
+
+<h3 id="at-rest-costs">Before you turn it on</h3>
+<p>Both webmail and the app list these before anything changes:</p>
+<ul>
+  <li><strong>Other mail apps can't read new mail.</strong> Every new message is stored encrypted, so a mail app without your private key can't open it. Apple Mail and Outlook show it as an attachment (<code>encrypted.asc</code>). Read your mail in webmail, the <a href="../android-app/">Android app</a> or Thunderbird, each with your key (<a href="#where">above</a>).</li>
+  <li><strong>Searching finds less.</strong> Searching on the server no longer finds words in the text of new messages. Senders, recipients and subjects stay searchable.</li>
+  <li><strong>Notifications show no preview.</strong> You still get told about new mail, just without the first lines of it.</li>
+  <li><strong>Turning it off doesn't undo it.</strong> Turning it off later doesn't decrypt the mail stored while it was on. Those messages keep needing your key.</li>
+</ul>
 <aside class="warning">
-  <p>Before you turn it on:</p>
-  <ul>
-    <li>Your key has to be in every place you read mail: webmail, the Android app or Thunderbird (<a href="#where">above</a>). Apps without your private key, such as Apple Mail, Outlook or Thunderbird for Android, can't read the messages stored this way.</li>
-    <li>Keep a backup of your private key and its passphrase. If you lose them, nobody can recover the mail stored while this was on.</li>
-    <li>It only encrypts mail that arrives after you turn it on. Turning it off later doesn't decrypt what's already stored.</li>
-  </ul>
+  <p>Keep your recovery phrase, or another backup of your key, somewhere safe. If you lose your key, nobody can open the mail stored while this was on.</p>
 </aside>
-<p>If you're unsure whether it suits you, ask on the <a href="https://support.rootiest.dev">support desk</a> first.</p>
+<p>Only mail that arrives after you turn it on is encrypted. Mail that's already stored stays as it is.</p>
+
+<h3 id="at-rest-on-off">Turning it on or off</h3>
+<p><strong>In webmail:</strong></p>
+<ol>
+  <li>Open <strong>Settings</strong> → <strong>Encryption</strong> and find <strong>Stored mail</strong>.</li>
+  <li>Tick <strong>Also encrypt my stored mail</strong>. Webmail lists the costs above.</li>
+  <li>Click <strong>Encrypt my stored mail</strong>. Webmail gives the server a copy of your public key and turns it on.</li>
+</ol>
+<p><strong>In the <a href="../android-app/#encryption">Android app</a>:</strong> open <strong>Settings</strong> → <strong>Encryption</strong>, turn on <strong>Also encrypt my stored mail</strong> under <strong>Stored mail</strong>, read the list and tap <strong>Encrypt my stored mail</strong>.</p>
+<p>It's a setting of your account, not of one app, so turning it on in one place turns it on everywhere. To turn it off, untick or switch off <strong>Also encrypt my stored mail</strong> and confirm with <strong>Stop encrypting</strong>. New mail is stored as it arrives again. Mail stored while it was on stays encrypted and only opens with your key.</p>
+
+<h3 id="at-rest-status">What the section tells you</h3>
+<p>Under the switch, <strong>Stored mail</strong> says how things stand:</p>
+<ul>
+  <li><strong>On. New mail is stored encrypted with your key.</strong> All is well. In webmail, the <strong>Account Encryption Check</strong> shows it too.</li>
+  <li><strong>On, with another key chosen in your account's security settings.</strong> A different key was chosen by hand, for example in webmail under <strong>Settings</strong> → <strong>Password &amp; sign-in</strong> with advanced settings shown. Webmail and the app leave that choice alone.</li>
+  <li><strong>The server encrypts with an older copy of your key.</strong> The server still has the key you had before a replacement or a renewal. Click <strong>Update the server's copy</strong>, and new mail is encrypted with your current key again.</li>
+  <li><strong>Your key has expired, so new mail is stored unencrypted.</strong> The server stops encrypting once the key expires. Unlock your key with your recovery phrase to renew it, and the server gets the renewed key.</li>
+</ul>
+
+<h3 id="at-rest-new-key">When you replace or renew your key</h3>
+<p>When you replace your key with <strong>Revoke and replace key</strong>, or your key is renewed, webmail and the app give the server the new key straight away, so new mail is encrypted with your current key from then on. The summary after a replacement says so. If that doesn't work, for example because you're offline, the summary says the server still encrypts with the old key, and you can fix it later with <strong>Update the server's copy</strong> under <strong>Stored mail</strong>.</p>
+<p>Mail stored before the change stays encrypted with your old key. Webmail and the app keep your old key after a replacement for exactly this, so that mail still opens.</p>
+<p>If you're unsure whether encrypting your stored mail suits you, ask on the <a href="https://support.rootiest.dev">support desk</a> first.</p>
 
         <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../addresses/"><span>Previous</span>Aliases, plus and masked addresses</a><a class="next" href="../help/"><span>Next</span>Getting help</a></nav>
       </main>
