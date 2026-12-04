@@ -9,7 +9,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Encrypted mail - Rootiest Mail guide</title>
-  <meta name="description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, publish your key, and encrypt your stored mail." />
+  <meta name="description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, get your key back after signing out, publish your key, and encrypt your stored mail." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Chris Laprade" />
   <meta name="color-scheme" content="light dark" />
@@ -28,14 +28,14 @@
   <meta property="og:url" content="https://email.rootiest.fyi/encryption/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Encrypted mail - Rootiest Mail guide" />
-  <meta property="og:description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, publish your key, and encrypt your stored mail." />
+  <meta property="og:description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, get your key back after signing out, publish your key, and encrypt your stored mail." />
   <meta property="og:image" content="https://icons.rootiest.fyi/social/mail.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Rootiest Mail: set up mail, calendars and contacts" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Encrypted mail - Rootiest Mail guide" />
-  <meta name="twitter:description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, publish your key, and encrypt your stored mail." />
+  <meta name="twitter:description" content="Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, get your key back after signing out, publish your key, and encrypt your stored mail." />
   <meta name="twitter:image" content="https://icons.rootiest.fyi/social/mail.png" />
 </head>
 
@@ -78,7 +78,7 @@
 <h2 id="where">Where you can use it</h2>
 <p>Encryption happens on your own device, with your private key, so each place you read mail needs a copy of the key:</p>
 <ul>
-  <li><strong>Webmail:</strong> open <strong>Settings</strong> → <strong>PGP True End-to-End</strong> and import your key. Your private key is kept in that browser, locked with a passphrase, and never sent to the server. Webmail then decrypts and checks the signatures on mail you receive, and the composer's toolbar lets you sign and encrypt what you send. Do this once in each browser you use. If you imported a key before December 1, 2026, import it again: webmail now keeps keys in a separate, more protected place, and the old copy isn't carried over. S/MIME certificates need the same.</li>
+  <li><strong>Webmail:</strong> open <strong>Settings</strong> → <strong>Encryption</strong>. <strong>Set up encryption</strong> makes your key in a few steps, with a recovery phrase of twelve words and a backup you can keep on the server. Already have a key? Choose <strong>Import an existing key</strong> under <strong>Other ways to start</strong>. Your private key is kept in that browser, locked, and never sent to the server. Webmail then decrypts and checks the signatures on mail you receive, and the composer's toolbar lets you sign and encrypt what you send. Each browser needs the key once, and signing out takes it away again, so see <a href="#sign-out">Signing out of webmail</a> for getting it back. If you imported a key before December 1, 2026, import it again: webmail now keeps keys in a separate, more protected place, and the old copy isn't carried over. S/MIME certificates need the same.</li>
   <li><strong>The <a href="../android-app/#encryption">Android app</a>:</strong> open <strong>Settings</strong> → <strong>Encryption</strong> and tap <strong>Import PGP key file</strong>.</li>
   <li><strong><a href="../thunderbird/">Thunderbird</a></strong>, or any other app with OpenPGP built in.</li>
 </ul>
@@ -86,6 +86,27 @@
 
 <h3 id="smime">S/MIME</h3>
 <p>S/MIME does the same job with a certificate instead of an OpenPGP key. It's common at work and schools, where the certificate usually comes from your organization. If you have one as a <code>.p12</code> or <code>.pfx</code> file, import it in webmail under <strong>Settings</strong> → <strong>S/MIME</strong>, or in the Android app under <strong>Settings</strong> → <strong>Encryption</strong>. The rest of this page is about OpenPGP.</p>
+
+<h2 id="sign-out">Signing out of webmail</h2>
+<p>When you sign out of webmail, it deletes your key from that browser, along with everything else webmail kept there. That's on purpose: on a shared or borrowed computer, nobody who uses the browser after you can get at your key. Signing out doesn't touch the backup on the server, your published key or your mail.</p>
+<p>A passkey you linked to unlock your key stops working too. The passkey is still on your phone, computer or security key, but webmail has forgotten what it unlocks, so you link it again after getting your key back (<a href="#relink-passkey">below</a>).</p>
+
+<h3 id="restore">Getting your key back</h3>
+<p>Sign in again and open <strong>Settings</strong> → <strong>Encryption</strong>. If you keep a backup on the server, the page opens on <strong>Welcome back</strong>:</p>
+<ol>
+  <li>Click <strong>Restore your key</strong>.</li>
+  <li>Enter the twelve words of your recovery phrase. Spaces, commas or numbers between the words are fine. If your password manager saved the phrase when you set up encryption, it can fill it in.</li>
+  <li>Click <strong>Restore</strong>. Your key is back, and webmail reads and sends encrypted mail as before.</li>
+</ol>
+<p>No backup on the server? Click <strong>Restore from a file</strong> under <strong>Restore from a backup</strong>, pick the backup file you downloaded (its name starts with <code>rootiest-key-backup-</code>), and enter the same recovery phrase.</p>
+<aside class="warning">
+  <p>Don't use <strong>Set up encryption</strong> to get back in. It makes a new key, and a new key can't read mail that was encrypted to your old one. Only set up a new key if you've lost your recovery phrase.</p>
+</aside>
+
+<h3 id="relink-passkey">Linking your passkey again</h3>
+<p>Right after you restore your key, webmail offers to link a passkey again, if your browser can unlock with one. Click <strong>Use a passkey</strong> and follow your browser's prompt: your fingerprint, your face or a security key. From then on the passkey unlocks your key, and you don't need to type your recovery phrase each time.</p>
+<p>Not every passkey can do this. If yours can't, you'll see a message, and you can keep using your recovery phrase. Linking makes a new passkey. The old one doesn't unlock anything any more, so you can delete it in your device's passkey settings if you like.</p>
+<p>If you'd rather not, choose <strong>Not now</strong>. You can link a passkey any time later: in <strong>Settings</strong> → <strong>Encryption</strong>, open your key's menu and choose <strong>Activate WebAuthn unlock</strong>.</p>
 
 <h2 id="publish">Publishing your key</h2>
 <p>The tricky part has always been getting your public key to the people who want to write to you. Rootiest Mail can publish it for you in a <strong>Web Key Directory</strong> (WKD). Once it's there, mail apps that support WKD (Proton, Thunderbird, GnuPG, Mailvelope and others) can look up your key from your address alone and encrypt to you without asking.</p>
