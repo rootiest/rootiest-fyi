@@ -1,5 +1,5 @@
 <!-- title: Encrypted mail -->
-<!-- description: Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, get your key back after signing out, publish your key, and encrypt your stored mail. -->
+<!-- description: Read and send encrypted mail with OpenPGP or S/MIME in webmail, the Android app and Thunderbird, choose who holds your key, get it back after signing out, publish your key, and encrypt your stored mail. -->
 <!-- order: 120 -->
 
 <p>OpenPGP lets people send you mail that only you can read. You have a <strong>key pair</strong>: a public key that anyone may have, and a private key that stays on your devices. Mail encrypted with your public key can only be opened with your private key.</p>
@@ -16,6 +16,31 @@
 <h3 id="smime">S/MIME</h3>
 <p>S/MIME does the same job with a certificate instead of an OpenPGP key. It's common at work and schools, where the certificate usually comes from your organization. If you have one as a <code>.p12</code> or <code>.pfx</code> file, import it in webmail under <strong>Settings</strong> → <strong>S/MIME</strong>, or in the Android app under <strong>Settings</strong> → <strong>Encryption</strong>. The rest of this page is about OpenPGP.</p>
 
+<h2 id="managed">Who holds your key</h2>
+<p>When you set up encryption, in webmail or the Android app, you choose how your key is kept:</p>
+<ul>
+  <li><strong>You keep your key</strong> (the default). Only you can unlock it. You save a recovery phrase of twelve words, and it's the only way back if you lose your devices. Not even Rootiest Solutions can read your encrypted mail.</li>
+  <li><strong>Let Rootiest Solutions manage your key.</strong> You unlock it by signing in to RootiestID again, on any device, with nothing to write down. In exchange, Rootiest Solutions could read your encrypted mail, and so could anyone who took over our server.</li>
+</ul>
+<p>Either way it's the same kind of key: it's published the same way, other people encrypt to it the same way, and the backup on the server is the same kind of file. The only difference is who holds the phrase that opens it.</p>
+<p>Which one suits you? If you'd worry about losing a recovery phrase more than about us being able to read your mail, a managed key is the easier choice. If you need to know that nobody but you can read your encrypted mail, including us, keep your key yourself.</p>
+
+<h3 id="managed-sign-in">Signing in to unlock</h3>
+<p>With a managed key, every place that needs it (setting up, getting the key back, unlocking it in the Android app, replacing it) shows <strong>Sign in to RootiestID</strong>. Webmail opens RootiestID in a new tab, the app in a browser window. RootiestID asks for your passkey even if you're signed in already: that's on purpose, so a stolen or forgotten-open session isn't enough to unlock your key.</p>
+<p>In the Android app, <strong>Unlock your keys</strong> still decides how often that happens (see <a href="../android-app/#encryption">the app's encryption settings</a>). With <strong>Fingerprint or face</strong> or <strong>With the device</strong>, you sign in once and the phone remembers; with <strong>Type the passphrase</strong>, you sign in each time you open the app and need the key.</p>
+<p>A managed key has no backup file to download: the file would only open with a phrase Rootiest Solutions keeps. Mail apps other than webmail and the Android app, such as Thunderbird, can't use a managed key. To use your key there, switch to keeping it yourself (<a href="#managed-switch">below</a>).</p>
+
+<h3 id="managed-switch">Switching</h3>
+<p>You can change your mind any time, in webmail or the app, under <strong>Settings</strong> → <strong>Encryption</strong> → <strong>How your key is kept</strong>. Switching keeps your key and all your old mail readable. Nothing is revoked or republished.</p>
+<ul>
+  <li><strong>Keep my key myself:</strong> sign in to RootiestID, then save the new recovery phrase you're shown and click <strong>Switch</strong>. From then on only that phrase opens your key and your backup, and Rootiest Solutions can no longer unlock them. Your other devices keep working as they are; when you get your key back on one, use the new phrase.</li>
+  <li><strong>Let Rootiest Solutions manage my key:</strong> enter your recovery phrase once, then sign in to RootiestID. Your old phrase no longer opens your key after that.</li>
+</ul>
+<p>If a switch stops halfway, for example because you lost your connection, the section says so and offers <strong>Finish</strong>. Until you finish, Rootiest Solutions can still unlock the backup it kept.</p>
+
+<h3 id="managed-history">Recent unlocks</h3>
+<p>Every time your key is unlocked for you, and every time you switch, it's listed under <strong>Recent unlocks</strong> in the same section for 30 days: when, what, and whether from webmail or the app. If you see one you didn't make, replace your key and check the passkeys on your RootiestID account. More than 10 unlocks in a day are refused, and we're told about it.</p>
+
 <h2 id="sign-out">Signing out of webmail</h2>
 <p>When you sign out of webmail, it deletes your key from that browser, along with everything else webmail kept there. That's on purpose: on a shared or borrowed computer, nobody who uses the browser after you can get at your key. Signing out doesn't touch the backup on the server, your published key or your mail.</p>
 <p>A passkey you linked to unlock your key stops working too. The passkey is still on your phone, computer or security key, but webmail has forgotten what it unlocks, so you link it again after getting your key back (<a href="#relink-passkey">below</a>).</p>
@@ -28,6 +53,7 @@
   <li>Click <strong>Restore</strong>. Your key is back, and webmail reads and sends encrypted mail as before.</li>
 </ol>
 <p>No backup on the server? Click <strong>Restore from a file</strong> under <strong>Restore from a backup</strong>, pick the backup file you downloaded (its name starts with <code>rootiest-key-backup-</code>), and enter the same recovery phrase.</p>
+<p>If Rootiest Solutions <a href="#managed">manages your key</a>, there's no phrase to type: click <strong>Sign in to RootiestID</strong> and sign in with your passkey in the tab that opens, and your key is back. The Android app does the same under <strong>Settings</strong> → <strong>Encryption</strong> → <strong>Restore from the server</strong>.</p>
 <aside class="warning">
   <p>Don't use <strong>Set up encryption</strong> to get back in. It makes a new key, and a new key can't read mail that was encrypted to your old one. Only set up a new key if you've lost your recovery phrase.</p>
 </aside>
@@ -83,6 +109,7 @@
 <h2 id="at-rest">Encrypting your stored mail</h2>
 <p>Publishing your key protects mail that people choose to encrypt. <strong>Also encrypt my stored mail</strong> goes further: the server encrypts each new message with your public key before it stores it, including mail that arrives unencrypted, so the copy on the server only opens with your private key. Not even the server's administrators can read what's inside. The subject, the sender and the recipients stay readable, so your mail list still shows who wrote and what about.</p>
 <p>It's off unless you turn it on, and it's never part of setting up encryption. You can turn it on once you have a key in webmail or the Android app.</p>
+<p>It isn't offered with a key <a href="#managed">Rootiest Solutions manages</a>. We could unlock the key, so it would protect little and still cost the things below. If it's on when you switch to a managed key, webmail and the app offer to stop it; mail stored while it was on stays encrypted and still opens with your key.</p>
 
 <h3 id="at-rest-costs">Before you turn it on</h3>
 <p>Both webmail and the app list these before anything changes:</p>
