@@ -30,7 +30,7 @@ ICONS = "https://icons.rootiest.fyi/color/raster"
 CARDS = "https://icons.rootiest.fyi/social"
 
 HUB_TITLE = "Rootiest Docs"
-HUB_DESC = "Guides, cheatsheets, icons and shared files from Rootiest, all in one place."
+HUB_DESC = "Guides, cheatsheets, icons and shared files from Rootiest Solutions, all in one place."
 HUB_IMAGE = f"{CARDS}/docs.png"
 HUB_IMAGE_ALT = "Rootiest Docs: guides and references for every Rootiest site"
 GUIDE_TITLE = "Rootiest Mail guide"
@@ -48,7 +48,7 @@ APP_BACKGROUND = "#1e1e2e"
 # a manifest shortcut must stay inside the app's scope.
 GO_DIR = "go"
 
-ENTITY = "Rootiest Solutions LLC"
+ENTITY = "Rootiest Solutions"
 YEAR = 2026
 
 # (href, label) in the hub header.
