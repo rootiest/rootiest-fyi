@@ -27,7 +27,7 @@ The notices describe what the code does. When any of these change in the source 
 
 | Fact | Source |
 |---|---|
-| Responsible party: "Chris Laprade, who runs Rootiest Solutions" (footer: the site's "© 2026 Rootiest Solutions LLC" line); contact: the support desk's Privacy & Data Request category (`/new?category=privacy`), or the email form (`/guest`, General Questions) without a RootiestID | Owner's choice, 2026-11-10 |
+| Responsible party: "Chris Laprade, who runs Rootiest Solutions" (footer: the site's "© 2026 Rootiest Solutions" line); contact: the support desk's Privacy & Data Request category (`/new?category=privacy`), or the email form (`/guest`, General Questions) without a RootiestID | Owner's choice, 2026-11-10 |
 | Status page: no cookies or analytics signed out; sign-in cookie with name, picture link and groups, 14 days (`STATUS_SESSION_TTL`); sign-in log line with name and groups | rootiest-hub `docs/README.md`, Who sees what; `internal/status/access.go` |
 | Status page and support desk: no web access log (Caddy logs only `git.rootiest.dev`); container logs capped at 3 × 10 MB | rootiest-infra `infra-docker-caddy` layout; `docker inspect` on Heracles and Atlas |
 | Push addresses: random UnifiedPush topics on our ntfy, forgotten after 30 days without renewal; pushes carry `refresh` or `ticket <id>` only | rootiest-hub `docs/README.md` (app push, Telling the app about replies) |

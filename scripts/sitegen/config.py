@@ -48,7 +48,7 @@ APP_BACKGROUND = "#1e1e2e"
 # a manifest shortcut must stay inside the app's scope.
 GO_DIR = "go"
 
-ENTITY = "Rootiest Solutions LLC"
+ENTITY = "Rootiest Solutions"
 YEAR = 2026
 
 # (href, label) in the hub header.
