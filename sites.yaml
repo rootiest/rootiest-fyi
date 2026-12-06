@@ -152,7 +152,7 @@ sites:
   - label: terms
     url: https://rootiest.fyi/terms/
     title: Terms of Service
-    description: The rules for using rootiest.com and every service Rootiest runs.
+    description: The rules for using rootiest.com and every service Rootiest Solutions runs.
     icon: icons.rootiest.fyi/color/rootiest-terms.svg
     category: Help
     order: 50

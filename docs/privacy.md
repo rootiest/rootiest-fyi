@@ -1,6 +1,6 @@
 # The privacy notices
 
-The privacy notices for rootiest.com, RootiestID and the services Rootiest hosts, for the Rootiest Status, Notes, Mail and Icons
+The privacy notices for rootiest.com, RootiestID and the services Rootiest Solutions hosts, for the Rootiest Status, Notes, Mail and Icons
 apps, the status page and the support desk. They moved here from the `rootiest/privacy` repository; its old addresses
 (`pages.rootiest.fyi/privacy/<page>` and `rootiest.com/privacy/<page>`) redirect to the ones below.
 
@@ -27,7 +27,7 @@ The notices describe what the code does. When any of these change in the source 
 
 | Fact | Source |
 |---|---|
-| Responsible party: "Chris Laprade, who runs Rootiest" (footers: "Chris Laprade (Rootiest)"); contact: the support desk's Privacy & Data Request category (`/new?category=privacy`), or the email form (`/guest`, General Questions) without a RootiestID | Owner's choice, 2026-11-10 |
+| Responsible party: "Chris Laprade, who runs Rootiest Solutions" (footers: "Chris Laprade (Rootiest)"); contact: the support desk's Privacy & Data Request category (`/new?category=privacy`), or the email form (`/guest`, General Questions) without a RootiestID | Owner's choice, 2026-11-10 |
 | Status page: no cookies or analytics signed out; sign-in cookie with name, picture link and groups, 14 days (`STATUS_SESSION_TTL`); sign-in log line with name and groups | rootiest-hub `docs/README.md`, Who sees what; `internal/status/access.go` |
 | Status page and support desk: no web access log (Caddy logs only `git.rootiest.dev`); container logs capped at 3 × 10 MB | rootiest-infra `infra-docker-caddy` layout; `docker inspect` on Heracles and Atlas |
 | Push addresses: random UnifiedPush topics on our ntfy, forgotten after 30 days without renewal; pushes carry `refresh` or `ticket <id>` only | rootiest-hub `docs/README.md` (app push, Telling the app about replies) |

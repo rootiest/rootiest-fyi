@@ -12,7 +12,7 @@ from ..html.header import header
 from ..html.slug import slug
 
 HUES = ("red", "blue", "green", "mauve", "peach", "sky", "yellow", "lavender")
-LEDE = ("Guides, cheatsheets, icons and shared files from Rootiest. "
+LEDE = ("Guides, cheatsheets, icons and shared files from Rootiest Solutions. "
         "Everything here is public, so open whatever helps.")
 
 

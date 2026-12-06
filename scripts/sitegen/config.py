@@ -30,7 +30,7 @@ ICONS = "https://icons.rootiest.fyi/color/raster"
 CARDS = "https://icons.rootiest.fyi/social"
 
 HUB_TITLE = "Rootiest Docs"
-HUB_DESC = "Guides, cheatsheets, icons and shared files from Rootiest, all in one place."
+HUB_DESC = "Guides, cheatsheets, icons and shared files from Rootiest Solutions, all in one place."
 HUB_IMAGE = f"{CARDS}/docs.png"
 HUB_IMAGE_ALT = "Rootiest Docs: guides and references for every Rootiest site"
 GUIDE_TITLE = "Rootiest Mail guide"
