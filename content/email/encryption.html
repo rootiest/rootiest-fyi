@@ -27,6 +27,7 @@
 
 <h3 id="managed-sign-in">Signing in to unlock</h3>
 <p>With a managed key, every place that needs it (setting up, getting the key back, unlocking it in the Android app, replacing it) shows <strong>Sign in to RootiestID</strong>. Webmail opens RootiestID in a new tab, the app in a browser window. RootiestID asks for your passkey even if you're signed in already: that's on purpose, so a stolen or forgotten-open session isn't enough to unlock your key.</p>
+<p>RootiestID asks for the passkey of whoever is signed in to it in that browser. If you use two RootiestID accounts on one phone or browser, sign out at <a href="https://auth.rootiest.dev">auth.rootiest.dev</a> first and then sign in as the account whose key you're unlocking; RootiestID can't switch accounts halfway through.</p>
 <p>In the Android app, <strong>Unlock your keys</strong> still decides how often that happens (see <a href="../android-app/#encryption">the app's encryption settings</a>). With <strong>Fingerprint or face</strong> or <strong>With the device</strong>, you sign in once and the phone remembers; with <strong>Type the passphrase</strong>, you sign in each time you open the app and need the key.</p>
 <p>A managed key has no backup file to download: the file would only open with a phrase Rootiest Solutions keeps. Mail apps other than webmail and the Android app, such as Thunderbird, can't use a managed key. To use your key there, switch to keeping it yourself (<a href="#managed-switch">below</a>).</p>
 
