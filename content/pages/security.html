@@ -13,10 +13,10 @@
 <ul>
   <li><strong>No ads, no analytics, no tracking.</strong> We don't sell your data, profile you, or use your content to train AI. The only cookies are the ones a service needs to work, such as keeping you signed in. The <a href="../privacy/services/">privacy notice</a> names every outside company involved, and why.</li>
   <li><strong>Encrypted connections, always.</strong> Every service uses HTTPS with certificates that renew themselves, and tells your browser never to connect to it any other way, so nobody on your network can quietly downgrade the connection.</li>
-  <li><strong>Signed DNS.</strong> The <code>rootiest.com</code>, <code>rootiest.dev</code> and <code>rootiest.fyi</code> domains are signed with DNSSEC, so a resolver that checks can tell a forged answer from a real one.</li>
+  <li><strong>Signed DNS.</strong> All our domains are signed with DNSSEC, so a resolver that checks can tell a forged answer from a real one.</li>
   <li><strong>One account, with passkeys.</strong> You sign in to everything with <a href="#rootiestid">RootiestID</a>, which has no passwords to guess, reuse or phish.</li>
   <li><strong>Access by group.</strong> Having a RootiestID doesn't open every service. Each service checks which groups you're in, and the admin tools sit behind a second check that lets only administrators through.</li>
-  <li><strong>Locked-down servers.</strong> The servers accept administrator logins only from our private network, only with keys, and never as root. Those keys live on hardware security keys, and every server proves its identity with a certificate signed by a key that also never leaves one.</li>
+  <li><strong>Locked-down servers.</strong> The servers accept administrator logins only from our private network, only with keys, and never as root. Each login needs two different keys, one of them post-quantum, and an administrator's own login also needs a touch of a hardware security key. Every server proves its identity with two certificates: one signed by a key that never leaves a hardware security key, and a post-quantum one, since hardware keys can't hold post-quantum keys yet.</li>
   <li><strong>A private network between servers.</strong> The servers talk to each other over encrypted WireGuard links. New devices can't join that network until one of our own machines signs them in.</li>
   <li><strong>Firewalls and updates.</strong> Every server installs security updates automatically. The rented ones also block everything they don't need to answer and ban addresses that keep trying to log in, and the one we own sits behind a router that lets in nothing but encrypted file transfers.</li>
   <li><strong>Watched around the clock.</strong> Every service and server is checked every few minutes, and problems alert us straight away. The <a href="https://status.rootiest.dev">status page</a> shows the same checks.</li>
@@ -58,18 +58,19 @@
   <li><strong>OpenPGP and S/MIME in webmail.</strong> Read, sign and encrypt mail right in the browser. Your private key stays in that browser, locked with your passphrase, and never reaches the server.</li>
   <li><strong>Your key, published for you.</strong> Email your public key from your own address, and within minutes it's in our <a href="../email/encryption/#publish">Web Key Directory</a>, so Proton, Thunderbird and other apps find it from your address alone and encrypt to you automatically. Only the part for your Rootiest address is published.</li>
   <li><strong>Encryption at rest.</strong> Turn it on and the server encrypts every message it stores for you with your public key as it arrives. After that, not even the server's administrators can read your stored mail.</li>
-  <li><strong>Encrypted on the way.</strong> Mail travels encrypted between servers whenever the other side allows it. Our server checks the other side's MTA-STS and DANE records, so mail to domains that ask for encryption can't be quietly downgraded. Other servers can do the same for mail to us: we publish both.</li>
+  <li><strong>Encrypted on the way.</strong> Mail travels encrypted between servers whenever the other side allows it. Our servers check the other side's MTA-STS and DANE records, so mail to domains that ask for encryption can't be quietly downgraded. Other servers can do the same for mail to us: we publish both.</li>
 </ul>
 <h3 id="mail-forgery">Spam and forgery</h3>
 <ul>
   <li><strong>Every message is checked.</strong> Incoming mail is checked with SPF, DKIM and DMARC to catch forged senders, and filtered for spam against public blocklists. The lookups use our own DNS resolver, which checks DNSSEC signatures and sends only server addresses and domain names, never your mail.</li>
-  <li><strong>Mail we send is signed.</strong> Every message from our domains carries two DKIM signatures (RSA and the newer Ed25519), and the keys rotate themselves. Our SPF and DMARC records tell other servers to quarantine mail that pretends to come from <code>rootiest.org</code>.</li>
+  <li><strong>Mail we send is signed.</strong> Every message from our domains carries DKIM signatures with RSA and the newer Ed25519, whose keys rotate themselves, and a DKIM2 signature that includes a post-quantum (ML-DSA) key, ready for when other providers check it. Our SPF and DMARC records tell other servers to quarantine mail that pretends to come from <code>rootiest.org</code>.</li>
 </ul>
 <h3 id="mail-privacy">Privacy</h3>
 <ul>
   <li><strong>Notifications that see nothing.</strong> Webmail and app notifications go through our own push relay, which only learns that something changed. The message itself is fetched straight from the mail server.</li>
   <li><strong>No webmail telemetry.</strong> The webmail's usage reporting and update checks are turned off.</li>
-  <li><strong>Server logs kept 30 days.</strong> They hold addresses and check results for delivery problems, never message contents.</li>
+  <li><strong>Short-lived server logs.</strong> The mail server keeps its logs for 30 days, and the relay that sends mail to outside addresses keeps a size-limited log. They hold addresses and check results for delivery problems, never message contents.</li>
+  <li><strong>Sent mail stays with us.</strong> Mail to outside addresses leaves through our own relay server, which passes it on unchanged. No outside sending service handles it.</li>
 </ul>
 
 <h2 id="mail-app"><img class="app-icon" src="https://icons.rootiest.fyi/color/rootiest-mail-app.svg" alt="" width="32" height="32" />Mail app for Android</h2>
@@ -183,7 +184,7 @@
 <ul>
   <li><strong>Not everything is end-to-end encrypted.</strong> Your vault, notes you've encrypted in Joplin or LiveSync, and mail encrypted with your key can't be read on our servers. Everything else, such as your photos, files, chat and repositories, is stored the usual way: protected from the outside, but readable by whoever runs the server. We only look when you ask for help or the law requires it.</li>
   <li><strong>Public means public.</strong> Public repositories, gists, notes, pages, share links and Bluesky posts can be seen, copied and indexed by anyone.</li>
-  <li><strong>Some services involve another company.</strong> Rootiest AI sends your conversation to the model provider you choose. Chat's phone alerts and the Mail app's default notifications pass through Google or Apple, without your message text. Most mail you send to outside addresses goes through a relay service, which can see it as it passes and keeps a small sample for 35 days to check for abuse. The <a href="../privacy/services/">privacy notice</a> lists every one.</li>
+  <li><strong>Some services involve another company.</strong> Rootiest AI sends your conversation to the model provider you choose. Chat's phone alerts and the Mail app's default notifications pass through Google or Apple, without your message text. The <a href="../privacy/services/">privacy notice</a> lists every one.</li>
   <li><strong>Your devices matter too.</strong> Keep your passkeys, phone and master password safe. If you think someone else has used your account, tell us straight away.</li>
 </ul>
 
