@@ -144,7 +144,7 @@
 <ul>
   <li><strong>Notifications that see nothing.</strong> Webmail and app notifications go through our own push relay, which only learns that something changed. The message itself is fetched straight from the mail server.</li>
   <li><strong>No webmail telemetry.</strong> The webmail's usage reporting and update checks are turned off.</li>
-  <li><strong>Short-lived server logs.</strong> The mail server keeps its logs for 30 days, and the relay that sends mail to outside addresses keeps a size-limited log. They hold addresses and check results for delivery problems, never message contents.</li>
+  <li><strong>Server logs kept 30 days.</strong> The mail server's and the relay's logs hold addresses and check results for delivery problems, never message contents.</li>
   <li><strong>Sent mail stays with us.</strong> Mail to outside addresses leaves through our own relay server, which passes it on unchanged. No outside sending service handles it.</li>
 </ul>
 
