@@ -10,7 +10,7 @@
 The <a href="../status/">status page</a>, the <a href="../support/">support desk</a> and the <a href="../app/">Rootiest Status app</a> have their own notices. The rules for using the services are in the <a href="../../terms/">Terms of Service</a>.</p>
 
 <div class="summary">
-<p><strong>In short:</strong> we keep your RootiestID account and what you choose to store in each service, so the services work for you. They run on servers we manage ourselves. Where another company has to be involved, such as an AI model provider, email delivery or encrypted backup storage, we name it below.</p>
+<p><strong>In short:</strong> we keep your RootiestID account and what you choose to store in each service, so the services work for you. They run on servers we manage ourselves. Where another company has to be involved, such as an AI model provider or encrypted backup storage, we name it below. Every service sends its emails through our own mail server.</p>
 <p>There are no ads, no analytics and no tracking, and we never sell your data.</p>
 </div>
 
@@ -51,10 +51,10 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <p>Pages on <a href="https://pages.rootiest.fyi">pages.rootiest.fyi</a> are public. Pages under a <code>private</code> path need a RootiestID sign-in.</p>
 
 <h3 id="git">Git and Gists</h3>
-<p><a href="https://git.rootiest.dev">Git</a> (Gitea) and Gists keep your repositories, issues, comments, gists, SSH and signing keys, and profile. Anyone can see public repositories and gists, and some public repositories are copied to GitHub. Your email address shows on your Git profile unless you turn on <strong>Keep email private</strong> in your settings. We log each Git request (IP address, page and browser) to deal with abusive crawlers. The log is limited in size, so older lines are deleted within days. Git sends account emails through <strong>Proton</strong>.</p>
+<p><a href="https://git.rootiest.dev">Git</a> (Gitea) and Gists keep your repositories, issues, comments, gists, SSH and signing keys, and profile. Anyone can see public repositories and gists, and some public repositories are copied to GitHub. Your email address shows on your Git profile unless you turn on <strong>Keep email private</strong> in your settings. We log each Git request (IP address, page and browser) to deal with abusive crawlers. The log is limited in size, so older lines are deleted within days. Git sends account emails through our own mail server.</p>
 
 <h3 id="links">Short links</h3>
-<p><a href="https://rootiest.link">rootiest.link</a> (Kutt) keeps the links you create; anyone can also create one without an account. Each visit to a short link is counted with its time, the referring site, the browser and operating system, and the country worked out from the visitor's IP address. The IP address itself isn't kept. Short links sends account emails through <strong>Proton</strong>.</p>
+<p><a href="https://rootiest.link">rootiest.link</a> (Kutt) keeps the links you create; anyone can also create one without an account. Each visit to a short link is counted with its time, the referring site, the browser and operating system, and the country worked out from the visitor's IP address. The IP address itself isn't kept. Short links sends account emails through our own mail server.</p>
 
 <h3 id="stats">Rootiest Code Time</h3>
 <p>Rootiest Code Time (Wakapi) keeps the activity your editor plugin sends: project and file names, languages, editor, operating system, machine name and times.</p>
@@ -92,8 +92,7 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <li><strong>Tailscale</strong>, which connects our servers over encrypted links. It can't read the traffic.</li>
 <li><strong>Cloudflare</strong>, which runs the DNS for our domains and carries traffic for a few addresses that only redirect.</li>
 <li><strong>Backblaze</strong>, which stores our backups. They are encrypted on our server first, so Backblaze can't read them.</li>
-<li><strong>Proton</strong>, which runs the mailboxes for our rootiest.com and rootiest.dev addresses and sends account emails from Git and Short links.</li>
-<li><strong>Resend</strong>, which sends account emails from Chat and Joplin.</li>
+<li><strong>Proton</strong>, which runs the mailboxes for our rootiest.com and rootiest.dev addresses.</li>
 <li><strong>Spam blocklist services</strong> such as Spamhaus, which receive the address of each server that sends us mail, and the domains in that mail, when Mail checks it for spam.</li>
 <li><strong>OpenAI, Anthropic and Google</strong>, only when you use Rootiest AI with one of their models, and Google for Rootiest AI's web search.</li>
 <li><strong>Mattermost, Apple and Google</strong>, only for Chat's mobile alerts, which carry no message text.</li>
