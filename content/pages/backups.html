@@ -41,6 +41,7 @@
 <p>Rootiest Mail runs on one server, but mail is built to wait. If the server is down, the servers sending you mail hold on to each message and keep trying, normally for several days. A short outage loses nothing: the mail arrives once the server is back.</p>
 <ul>
   <li>While it's down you can't read or send mail, in webmail or in your apps.</li>
+  <li>Mail you send to outside addresses leaves through a second server. If only that one is down, you can still send: the mail server keeps your messages and passes them on once it's back.</li>
   <li>Some senders get a "message delayed" notice after a few hours. They don't need to do anything, because their server keeps trying.</li>
   <li>Your mailbox is backed up every 6 hours. If the server were lost for good, mail that arrived since the last backup could be lost.</li>
 </ul>

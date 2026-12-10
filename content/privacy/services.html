@@ -4,9 +4,9 @@
 <!-- nav: Rootiest services -->
 
 <h1>Rootiest services privacy notice</h1>
-<p class="updated">Last updated 7 December 2026</p>
+<p class="updated">Last updated 10 December 2026</p>
 
-<p>This notice covers <a href="https://rootiest.com">rootiest.com</a>, your RootiestID account and every other service Rootiest Solutions hosts under the rootiest.com, rootiest.dev, rootiest.fyi, rootiest.link and rootiest.org domains.
+<p>This notice covers <a href="https://rootiest.com">rootiest.com</a>, your RootiestID account and every other service Rootiest Solutions hosts under the rootiest.com, rootiest.dev, rootiest.fyi, rootiest.link, rootiest.me and rootiest.org domains.
 The <a href="../status/">status page</a>, the <a href="../support/">support desk</a> and the <a href="../app/">Rootiest Status app</a> have their own notices. The rules for using the services are in the <a href="../../terms/">Terms of Service</a>.</p>
 
 <div class="summary">
@@ -66,12 +66,12 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <p>Push notifications (ntfy) need an account and keep the messages on your topics for up to 7 days. MollySocket keeps the connection details the Molly app gives it, so it can tell your phone that a Signal message is waiting. It can't read your messages.</p>
 
 <h3 id="bluesky">Bluesky</h3>
-<p>Our Bluesky server keeps your Bluesky account (email address and a hashed password) and your public record of posts, likes, follows and profile. That record is public by design: it is shared with the wider AT Protocol network, including Bluesky's own services, which have their own privacy policies.</p>
+<p>Our Bluesky server keeps your Bluesky account (email address and a hashed password) and your public record of posts, likes, follows and profile. That record is public by design: it is shared with the wider AT Protocol network, including Bluesky's own services, which have their own privacy policies. Its account emails, such as sign-in codes, are sent through our own mail server.</p>
 
 <h3 id="mail">Mail</h3>
 <p>If you have a mailbox with us, <a href="https://webmail.rootiest.dev">Mail</a> (Stalwart, with Bulwark for webmail) keeps your messages, folders, contacts, calendars and mail filters. You sign in with RootiestID, and your address is your RootiestID username at rootiest.org (older mailboxes are at rootiest.fyi). Mail apps sign in with an app password that you create and can delete at any time. If you turn on notifications in the webmail or the <a href="../mail-app/">Rootiest Mail app</a>, our push relay keeps the push address of your browser or device and wakes it when your mail changes. It never sees your mail.</p>
 <p>So we can deliver mail and look into problems, the server logs each message's sender and recipient addresses, the address of the server it came from or went to, and the results of the checks that show whether it was forged (SPF, DKIM and DMARC). To filter spam, it looks up the sending server's address and the domains in a message in public blocklists such as Spamhaus. Those lookups never include the message itself. Other mail providers also send us reports about mail sent from our domains, listing the servers that sent it and whether it passed those checks.</p>
-<p>Mail between Rootiest addresses stays on our server. Mail you send to outside addresses usually goes out through SMTP2GO, a relay service that the big mail providers trust, so it reaches the inbox rather than the spam folder. SMTP2GO keeps each message's headers (sender, recipients, subject and date) for 35 days so it can deliver it and report bounces back to you. To check for abuse, it also keeps about one message in a thousand in full, for 35 days. Mail to a few domains we deliver to directly, and mail the server sends on its own, such as forwarded copies and bounce notices, goes straight from our server to the recipient's. A few addresses forward to a mailbox somewhere else, and their mail goes on to that provider. You can turn on encryption for your stored mail with your own OpenPGP or S/MIME key: the server then encrypts each message it stores with that key, so only you can read it, not us or anyone else with access to the server. Search can't see inside it, and the webmail or the app shows it only once you give it your private key, which stays in your browser or on your device. The webmail shows contact pictures from Libravatar, an open-source avatar service: your browser asks Libravatar for the picture of each address you see in a message, sending a hashed (SHA-256) form of the address, and Libravatar sees your IP address, as with any web request.</p>
+<p>Mail between Rootiest addresses stays on our server. Mail you send to outside addresses leaves through our own relay, a second server that passes each message on to the recipient's provider unchanged. No other company handles it on the way. A message that can't be delivered straight away waits on the relay until it can be, and the relay logs each message's sender and recipient addresses and the result of the delivery. Mail to a few domains, and mail the server sends on its own, such as forwarded copies and bounce notices, goes straight from the mail server to the recipient's. A few addresses forward to a mailbox somewhere else, and their mail goes on to that provider. You can turn on encryption for your stored mail with your own OpenPGP or S/MIME key: the server then encrypts each message it stores with that key, so only you can read it, not us or anyone else with access to the server. Search can't see inside it, and the webmail or the app shows it only once you give it your private key, which stays in your browser or on your device. The webmail shows contact pictures from Libravatar, an open-source avatar service: your browser asks Libravatar for the picture of each address you see in a message, sending a hashed (SHA-256) form of the address, and Libravatar sees your IP address, as with any web request.</p>
 
 <h3 id="cookies">Cookies</h3>
 <p>rootiest.com sets none. The other services use only the cookies they need to work: sign-in sessions, security tokens and display settings such as light or dark mode. We use no advertising or analytics cookies.</p>
@@ -94,7 +94,6 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <li><strong>Backblaze</strong>, which stores our backups. They are encrypted on our server first, so Backblaze can't read them.</li>
 <li><strong>Proton</strong>, which runs the mailboxes for our rootiest.com and rootiest.dev addresses and sends account emails from Git and Short links.</li>
 <li><strong>Resend</strong>, which sends account emails from Chat and Joplin.</li>
-<li><strong>SMTP2GO</strong>, which relays most of the mail our members send to outside addresses, and the account emails from our Bluesky server. It can see those messages as they pass through, keeps their headers for 35 days, and keeps about one in a thousand in full for 35 days to check for abuse.</li>
 <li><strong>Spam blocklist services</strong> such as Spamhaus, which receive the address of each server that sends us mail, and the domains in that mail, when Mail checks it for spam.</li>
 <li><strong>OpenAI, Anthropic and Google</strong>, only when you use Rootiest AI with one of their models, and Google for Rootiest AI's web search.</li>
 <li><strong>Mattermost, Apple and Google</strong>, only for Chat's mobile alerts, which carry no message text.</li>
@@ -105,9 +104,8 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <p>Everything is stored in the United States:</p>
 <ul>
 <li>RootiestID and most services run on a server we rent in Ashburn, Virginia, with a standby copy in Buffalo, New York, in case the first fails.</li>
-<li>Git, Chat and Mail run on a server we rent in St. Louis, Missouri. Git also has standby copies in Ashburn and Buffalo.</li>
+<li>Git, Chat and Mail run on a server we rent in St. Louis, Missouri. Git also has standby copies in Ashburn and Buffalo. Mail you send to outside addresses leaves through our relay in Buffalo.</li>
 <li>Photos, Rootiest AI, Files and Drive run on a server we own in Massachusetts.</li>
-<li>SMTP2GO relays mail through its data centers in Chicago, Illinois, and Reston, Virginia.</li>
 <li>Backups go to Backblaze B2 in the eastern United States, and every week they are copied to a second, separate Backblaze B2 account in the western United States.</li>
 </ul>
 <p>If you use the services from outside the United States, your data is transferred to and stored there.</p>
@@ -120,8 +118,7 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <li>Push notification messages: 7 days.</li>
 <li>Rootiest Code Time stats: until you delete them.</li>
 <li>Rootiest AI's server log: 14 days.</li>
-<li>Mail server logs: 30 days.</li>
-<li>Mail relayed through SMTP2GO: headers for 35 days, and about one message in a thousand in full for 35 days, kept by SMTP2GO.</li>
+<li>Mail server and mail relay logs: 30 days.</li>
 <li>Backups: taken every 4 to 6 hours and kept for up to 6 months, so deleted data disappears from backups within that time.</li>
 </ul>
 
