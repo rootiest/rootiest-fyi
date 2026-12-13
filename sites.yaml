@@ -174,3 +174,12 @@ sites:
     category: Help
     order: 35
     status: New
+
+  - label: keys
+    url: https://rootiest.fyi/keys/
+    title: Keys and certificates
+    description: Our public keys and certificates in one place, to encrypt mail to us and check that what you get really comes from us.
+    icon: icons.rootiest.fyi/color/rootiest-keys.svg
+    category: Help
+    order: 37
+    status: New

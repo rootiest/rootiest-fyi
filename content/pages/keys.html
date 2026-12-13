@@ -1,0 +1,63 @@
+<!-- title: Keys and certificates -->
+<!-- description: The public keys and certificates of Rootiest Solutions in one place: encrypt mail to us, trust our S/MIME certificates, and check that commits, servers and Android apps really come from us. -->
+<!-- order: 17 -->
+<!-- toc: yes -->
+
+<p>This page collects every public key and certificate Rootiest uses, so you can encrypt mail to us and check that what you receive really comes from us. Everything here is public: it lets people encrypt to us and check our signatures, but it can't be used to read anything or to sign as us.</p>
+
+<div class="summary">
+<p><strong>Before you trust a key</strong>, compare its fingerprint with the one on this page. A fingerprint is a short code that changes completely if even one character of the key changes. Your mail app, Git or Android shows the fingerprint of the key it has; if it matches, the key is ours.</p>
+</div>
+
+<h2 id="mail"><img class="app-icon" src="https://icons.rootiest.fyi/color/rootiest-mail.svg" alt="" width="32" height="32" />Writing to us privately</h2>
+<p>Mail to these addresses can be encrypted so only we can read it. Most of the time your mail app finds the key on its own: OpenPGP keys are published in each domain's Web Key Directory and S/MIME certificates in DNS, both protected by DNSSEC. If yours doesn't, download the key here and import it.</p>
+
+<h3 id="security">security@rootiest.org</h3>
+<p>For security problems and anything sensitive, also <code>security@rootiest.fyi</code> and <code>security@rootiest.me</code>. Encrypt to this key if you can.</p>
+<ul>
+  <li><strong>OpenPGP:</strong> <a href="security.asc">security.asc</a>, an Ed25519 key, valid until December 2029. Fingerprint: <code>4BAA AB91 1A42 6AF9 E543 4CBB D07B 003A 8859 91E3</code></li>
+</ul>
+
+<h3 id="rootiest">rootiest@rootiest.org</h3>
+<p>Our main address, also <code>rootiest@rootiest.fyi</code> and <code>rootiest@rootiest.me</code>. One key and one certificate cover all three.</p>
+<ul>
+  <li><strong>OpenPGP:</strong> <a href="rootiest.asc">rootiest.asc</a>, an Ed25519 key. Fingerprint: <code>9109 7CD2 BF7C FBD9 54ED 9C65 273B B633 FEC3 A9B1</code></li>
+  <li><strong>S/MIME:</strong> <a href="rootiest-smime.pem">rootiest-smime.pem</a>, issued by the <a href="#smime-ca">Rootiest certificate authority</a>, valid until December 2029. SHA-256 fingerprint: <code>2B:65:35:80:DF:F9:D8:1F:9A:68:BB:E3:BE:20:D1:E7:6C:FB:B0:54:70:A6:95:FA:96:B8:04:7B:39:7E:9E:AA</code></li>
+</ul>
+
+<h3 id="support">support@rootiest.org</h3>
+<p>Mail to <code>support@</code> becomes a ticket on the <a href="https://support.rootiest.dev">support desk</a>, which can't read encrypted mail, so it has no key. For anything sensitive, write to <a href="#security">security@</a> instead.</p>
+
+<h3 id="members">Rootiest Mail members</h3>
+<p>Members who publish a key appear in their domain's Web Key Directory and DNS like the addresses above, and their certificates come from the same <a href="#smime-ca">certificate authority</a>. Ask the member for their fingerprint to check a key you found.</p>
+
+<h2 id="smime-ca"><img class="app-icon" src="https://icons.rootiest.fyi/color/rootiest-lock.svg" alt="" width="32" height="32" />The Rootiest certificate authority</h2>
+<p>S/MIME certificates for Rootiest addresses are issued by our own certificate authority. Webmail trusts it already. Other mail apps show these certificates as untrusted until you add the root certificate and trust it to identify email users. The authority can only vouch for addresses at rootiest.org, rootiest.fyi, rootiest.me, rootiest.dev and rootiest.com, so trusting it never lets it vouch for anyone else.</p>
+<ul>
+  <li><a href="rootiest-smime-root.pem">Rootiest S/MIME Root</a>, valid until December 2046. SHA-256 fingerprint: <code>6B:85:2E:76:23:2A:07:B4:A9:59:6B:E6:9D:6B:A1:B4:4C:E9:2F:9D:27:70:71:ED:B1:7B:9A:1F:67:C0:F7:BF</code></li>
+  <li><a href="rootiest-smime-ca-2026.pem">Rootiest S/MIME CA 2026</a>, the intermediate that signs the certificates, valid until December 2031. SHA-256 fingerprint: <code>9C:63:C5:72:BB:46:CA:41:72:F5:D0:70:C0:B7:7B:B4:06:B8:7C:44:C3:1C:FB:FA:A9:00:19:A1:88:4E:F4:16</code>. Signed mail carries it, so you rarely need to add it yourself.</li>
+</ul>
+<p>The mail guide shows <a href="https://email.rootiest.fyi/encryption/#smime-ca">how to trust the root</a> in Thunderbird, on a Mac and on Windows.</p>
+
+<h2 id="git"><img class="app-icon" src="https://icons.rootiest.fyi/color/rootiest-gitea.svg" alt="" width="32" height="32" />Git</h2>
+<ul>
+  <li><strong>Server keys:</strong> the <a href="https://git.rootiest.fyi">Git over SSH help</a> lists the fingerprints SSH shows when you connect to <code>git.rootiest.dev</code>, and a <code>known_hosts</code> file that trusts every server we use, the standby included.</li>
+  <li><strong>Commits made on the website:</strong> merges, edits in the browser and other commits Gitea makes itself are signed by <a href="https://git.rootiest.dev/api/v1/signing-key.gpg">Gitea's own key</a>, <code>Gitea &lt;git@rootiest.dev&gt;</code>. Fingerprint: <code>4D22 8E74 1F98 A543 F1D2 15FD 5ABC C61F B5E2 B02C</code></li>
+  <li><strong>Our own commits</strong> are signed with the keys on our Gitea profile: <a href="https://git.rootiest.dev/rootiest.gpg">OpenPGP keys</a> and <a href="https://git.rootiest.dev/rootiest.keys">SSH keys</a>. Gitea marks each signed commit as verified.</li>
+</ul>
+
+<h2 id="apps"><img class="app-icon" src="https://icons.rootiest.fyi/color/rootiest-android.svg" alt="" width="32" height="32" />Android apps</h2>
+<p>Every APK on an app's releases page, which is also what Obtainium installs, is signed with that app's certificate below. Android refuses an update signed with a different one, so a fake update can't replace the real app. To check a download yourself, run <code>apksigner verify --print-certs</code> on it and compare the SHA-256 digest.</p>
+<table>
+  <thead><tr><th>App</th><th>Certificate SHA-256</th></tr></thead>
+  <tbody>
+    <tr><td>Rootiest Status (phone and watch)</td><td><code>3615bb5f6509811fa5bb828303b572642c363e405af93d477523279ad0ec93a4</code></td></tr>
+    <tr><td>Rootiest Icons</td><td><code>3615bb5f6509811fa5bb828303b572642c363e405af93d477523279ad0ec93a4</code></td></tr>
+    <tr><td>Rootiest Notes</td><td><code>e622a024efe3a6b254a95a4715a700f40bdf84ff5920f3732f3e3e6683438220</code></td></tr>
+    <tr><td>Rootiest Mail</td><td><code>a22bcf622f189589e460fac333c13b71c97770f5b090d9d07703dbd4450b00e8</code></td></tr>
+  </tbody>
+</table>
+<p>Copies from Google Play are checked by Play itself. The <a href="../apps/">apps page</a> explains each way to install them.</p>
+
+<h2 id="report">Reporting a security problem</h2>
+<p>Write to <a href="#security">security@rootiest.org</a>, encrypted if you can, or use the <a href="https://support.rootiest.dev">support desk</a> for anything that isn't sensitive. Our <a href="/.well-known/security.txt">security.txt</a> lists the same. Please don't post security problems publicly until they're fixed.</p>
