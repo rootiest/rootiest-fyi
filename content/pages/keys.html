@@ -47,7 +47,7 @@
 </ul>
 
 <h2 id="apps"><img class="app-icon" src="https://icons.rootiest.fyi/color/rootiest-android.svg" alt="" width="32" height="32" />Android apps</h2>
-<p>Every APK on an app's releases page, which is also what Obtainium installs, is signed with that app's certificate below. Android refuses an update signed with a different one, so a fake update can't replace the real app. To check a download yourself, run <code>apksigner verify --print-certs</code> on it and compare the SHA-256 digest.</p>
+<p>Every APK on an app's releases page, which is also what Obtainium installs, is signed with that app's certificate below. Android refuses an update signed with a different one, so a fake update can't replace the real app. To check a download yourself, run <code>apksigner verify --print-certs</code> on it and compare the SHA-256 digest. The Obtainium links and import file on the <a href="../apps/#obtainium">apps page</a> carry these certificates too, so Obtainium (1.7.5 or newer) refuses an APK signed with any other.</p>
 <table>
   <thead><tr><th>App</th><th>Certificate SHA-256</th></tr></thead>
   <tbody>
