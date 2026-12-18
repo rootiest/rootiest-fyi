@@ -68,7 +68,7 @@
       </nav>
       <main id="main" class="guide">
 <h1>Rootiest services privacy notice</h1>
-<p class="updated">Last updated 10 December 2026</p>
+<p class="updated">Last updated 18 December 2026</p>
 
 <p>This notice covers <a href="https://rootiest.com">rootiest.com</a>, your RootiestID account and every other service Rootiest Solutions hosts under the rootiest.com, rootiest.dev, rootiest.fyi, rootiest.link, rootiest.me and rootiest.org domains.
 The <a href="../status/">status page</a>, the <a href="../support/">support desk</a> and the <a href="../app/">Rootiest Status app</a> have their own notices. The rules for using the services are in the <a href="../../terms/">Terms of Service</a>.</p>
@@ -101,6 +101,9 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 
 <h3 id="ai">Rootiest AI</h3>
 <p><a href="https://ai.rootiest.dev">Rootiest AI</a> (LibreChat) keeps your conversations, the files you upload and the search index built from them. When you send a message, the conversation and any attached files go to the company behind the model you chose: <strong>OpenAI</strong>, <strong>Anthropic</strong> or <strong>Google</strong>. It handles them under its own API terms and privacy policy. If you use web search, your search goes to <strong>Google</strong>. Our server log records errors, which can include details of the request that failed, so we can fix problems.</p>
+
+<h3 id="search">Search</h3>
+<p><a href="https://search.rootiest.dev">Search</a> (SearXNG) is a private web search for members we've given access. It has no accounts of its own and keeps no history or record of what you search for. Its cache is held only in memory, its log records errors only, and the sites you open from the results aren't told what you searched for. Your search settings are kept in a cookie in your browser. To answer a search, our server passes it on to search engines such as <strong>Google</strong>, <strong>Bing</strong>, <strong>Brave</strong>, <strong>DuckDuckGo</strong> and <strong>YouTube</strong>. They receive the search from our server, never your IP address. Suggestions as you type go to <strong>DuckDuckGo</strong> the same way, and image thumbnails load through our server, so the sites that host them don't see you either. Search sits behind the shared sign-in check, so each sign-in to it is recorded in your RootiestID security log.</p>
 
 <h3 id="notes">Notes, Joplin and Obsidian LiveSync</h3>
 <p>These keep your notes and attachments. Joplin and LiveSync both offer end-to-end encryption: if you turn it on, we can't read your notes.</p>
@@ -159,6 +162,7 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <li><strong>Proton</strong>, which runs the mailboxes for our rootiest.com and rootiest.dev addresses.</li>
 <li><strong>Spam blocklist services</strong> such as Spamhaus, which receive the address of each server that sends us mail, and the domains in that mail, when Mail checks it for spam.</li>
 <li><strong>OpenAI, Anthropic and Google</strong>, only when you use Rootiest AI with one of their models, and Google for Rootiest AI's web search.</li>
+<li><strong>Search engines</strong> such as Google, Bing, Brave, DuckDuckGo and YouTube, only when you use Search. They receive your search from our server, without your IP address.</li>
 <li><strong>Mattermost, Apple and Google</strong>, only for Chat's mobile alerts, which carry no message text.</li>
 </ul>
 <p>We don't share your data with anyone else, except where the law requires it or to protect someone's safety.</p>
@@ -168,6 +172,7 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <ul>
 <li>RootiestID and most services run on a server we rent in Ashburn, Virginia, with a standby copy in Buffalo, New York, in case the first fails.</li>
 <li>Git, Chat and Mail run on a server we rent in St. Louis, Missouri. Git also has standby copies in Ashburn and Buffalo. Mail you send to outside addresses leaves through our relay in Buffalo.</li>
+<li>Search runs on a server we rent in Buffalo, New York. It stores no searches.</li>
 <li>Photos, Rootiest AI, Files and Drive run on a server we own in Massachusetts.</li>
 <li>Backups go to Backblaze B2 in the eastern United States, and every week they are copied to a second, separate Backblaze B2 account in the western United States.</li>
 </ul>
@@ -181,6 +186,7 @@ The <a href="../status/">status page</a>, the <a href="../support/">support desk
 <li>Push notification messages: 7 days.</li>
 <li>Rootiest Code Time stats: until you delete them.</li>
 <li>Rootiest AI's server log: 14 days.</li>
+<li>Search: your searches aren't kept at all. Your search settings stay in your browser until you clear them.</li>
 <li>Mail server and mail relay logs: 30 days.</li>
 <li>Backups: taken every 4 to 6 hours and kept for up to 6 months, so deleted data disappears from backups within that time.</li>
 </ul>
