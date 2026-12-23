@@ -1,0 +1,102 @@
+<!-- title: Rootiest Git privacy notice -->
+<!-- description: What Rootiest Git at git.rootiest.dev collects, including when you sign in with Discord, GitHub, GitLab, Gitea.com or Google, why, and your rights. -->
+<!-- order: 15 -->
+<!-- nav: Rootiest Git -->
+
+<h1>Rootiest Git privacy notice</h1>
+<p class="updated">Last updated 23 December 2026</p>
+
+<p>This notice covers Rootiest Git (Gitea) at <a href="https://git.rootiest.dev">git.rootiest.dev</a>, however you sign in: with RootiestID, or with an account from Discord, GitHub, GitLab, Gitea.com or Google.
+RootiestID itself, Gists and our other services are covered by the <a href="../services/">Rootiest services notice</a>. The rules for using Git are in the <a href="../../terms/">Terms of Service</a>.</p>
+
+<div class="summary">
+<p><strong>In short:</strong> we keep your Git account, what you put in it, and the profile details your sign-in provider sends us. We never see your password for that provider, and we never post anything to your account there. Public repositories and profiles are public to everyone.</p>
+<p>There are no ads, no analytics and no tracking, and we never sell your data.</p>
+</div>
+
+<h2>Who is responsible</h2>
+<p>Chris Laprade, who runs Rootiest Solutions, is responsible for Git and the personal data described here. To contact us about your data, see <a href="#contact">Contact</a>.</p>
+
+<h2 id="collect">What we collect and why</h2>
+
+<h3 id="account">Your account</h3>
+<p>We keep your username, email address, the time you last signed in, your settings, and anything you add to your profile, such as a full name, picture, location or website. We also keep the SSH and signing keys, access tokens and authorized apps you set up.</p>
+<p>Your email address shows on your profile unless you turn on <strong>Keep email private</strong> in your settings.</p>
+
+<h3 id="sign-in">Signing in with another account</h3>
+<p>When you sign in with another account, its provider sends us your details there. We store them to recognize you the next time, and update them when you sign in again:</p>
+<ul>
+<li><strong>Discord:</strong> your user ID, username, display name, email address, picture and profile decorations, language, and account flags, such as whether you use two-factor authentication or Nitro. We don't ask for your messages, friends or list of servers.</li>
+<li><strong>GitHub, GitLab and Gitea.com:</strong> your user ID, username, name, email address if the provider shares it, picture and other profile details, such as your bio and location.</li>
+<li><strong>Google:</strong> your user ID, email address, picture, and your name if Google shares it.</li>
+<li><strong>RootiestID:</strong> your account ID and details of the sign-in, such as when it happened.</li>
+</ul>
+<p>We also store the access token the provider issues, and a refresh token if it sends one. Git uses them only to sign you in and to check that the link still works. The tokens from Discord, GitHub, GitLab and Google can only read account details. Gitea.com doesn't limit its token that way, so if you'd rather not grant that, use a different sign-in.</p>
+<p>The provider knows that you signed in to Rootiest Git, and handles that under its own privacy policy.</p>
+
+<h3 id="content">Your repositories and activity</h3>
+<p>We keep your repositories, issues, pull requests, comments, uploads and other activity. Anyone can see, copy and index what's in public repositories. Each commit carries the name and email address set in the Git program that made it, and copies made by others keep them. Some public repositories are also copied to GitHub.</p>
+
+<h3 id="pictures">Profile pictures</h3>
+<p>If someone has no uploaded picture, Git may look for one on <strong>Gravatar</strong>, or on the avatar server their email provider names. Your browser then loads the picture from there, using a hashed form of that person's email address, and that service sees your IP address. To keep your own address out of this, upload a picture in your settings.</p>
+
+<h3 id="logs">Request logs</h3>
+<p>We log each request to Git (IP address, page, browser and time) to deal with abusive crawlers and fix problems. The log is limited in size, so older lines are overwritten, usually within about a week.</p>
+<p>If you use Git over SSH, the server also logs each connection (IP address, time and the fingerprint of the key), for security. Those logs are kept for about five weeks.</p>
+
+<h3 id="email">Email</h3>
+<p>Git sends account emails, such as address confirmations, through our own mail server.</p>
+
+<h3 id="cookies">Cookies</h3>
+<p>Git uses only the cookies it needs to work: your sign-in session, which lasts about 30 days, security tokens and display settings such as your language.</p>
+
+<h2>What we don't do</h2>
+<p>We don't sell or rent your data, use it for advertising or profiling, or use your content to train AI models.</p>
+
+<h2>Legal basis</h2>
+<p>For visitors in the EU, UK and similar jurisdictions: we process your account and content to provide the service you sign up for (GDPR Article 6(1)(b)). We keep logs and backups because of our legitimate interest in keeping Git safe and working (Article 6(1)(f)). Where the law requires us to keep or disclose data, we do so to meet that obligation (Article 6(1)(c)).</p>
+
+<h2>Who else receives it</h2>
+<ul>
+<li><strong>Everyone</strong>, for your public profile, repositories and activity.</li>
+<li><strong>Rootiest staff</strong>, who run the service.</li>
+<li><strong>Your sign-in provider</strong>, which learns that you signed in. We don't send it anything from your Git account.</li>
+<li><strong>GitHub</strong>, for the public repositories that are copied there.</li>
+<li><strong>Gravatar</strong> and similar avatar services, as described under <a href="#pictures">Profile pictures</a>.</li>
+<li><strong>Contabo and RackNerd</strong>, which provide the hardware for the servers we rent.</li>
+<li><strong>Backblaze</strong>, which stores our backups. They are encrypted on our server first, so Backblaze can't read them.</li>
+</ul>
+<p>We don't share your data with anyone else, except where you authorize an app to use your account, where the law requires it, or to protect someone's safety.</p>
+
+<h2>Where the data is kept</h2>
+<p>Git runs on a server we rent in St. Louis, Missouri, with standby copies in Ashburn, Virginia, and Buffalo, New York. Backups go to Backblaze B2 in the eastern United States, with a weekly copy in the western United States. If you use Git from outside the United States, your data is transferred to and stored there.</p>
+
+<h2 id="retention">How long we keep it</h2>
+<ul>
+<li>Your account, content and sign-in details: until you delete them or ask us to. When you ask us, we delete them within 30 days.</li>
+<li>Request logs: usually about a week.</li>
+<li>SSH connection logs: about five weeks.</li>
+<li>Backups: up to 6 months, so deleted data disappears from backups within that time.</li>
+</ul>
+<p>You can remove a linked sign-in or delete your account yourself in your Git settings. Removing our app on the provider's side stops its access tokens from working, but doesn't delete your Git account. Comments you leave in other people's repositories can stay after your account is deleted, without your name on them.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live, you may have the right to:</p>
+<ul>
+<li>ask what personal data we hold about you and get a copy;</li>
+<li>have it corrected or deleted, or your account closed;</li>
+<li>object to or restrict how we use it;</li>
+<li>receive your data in a portable format;</li>
+<li>complain to your local data protection authority.</li>
+</ul>
+<p>To use any of these, <a href="#contact">contact us</a>. We may need to check that the account is yours, and we'll answer within 30 days.</p>
+
+<h2>Children</h2>
+<p>Git is not meant for children under 13, and we don't knowingly collect data from them. If you think a child under 13 has given us data, <a href="#contact">contact us</a> and we'll delete it.</p>
+
+<h2>Changes</h2>
+<p>If what Git collects changes, we'll update this notice and the date at the top. For significant changes, we'll also give notice on the status page or by email before they take effect.</p>
+
+<h2 id="contact">Contact</h2>
+<p>You don't need a RootiestID to reach us: use the email form at <a href="https://support.rootiest.dev/guest">support.rootiest.dev/guest</a>, choose <strong>General Questions</strong>, and say it's a privacy request about Git.</p>
+<p>If you have a RootiestID, you can open a request on the support desk under <strong>Privacy &amp; Data Request</strong> instead: <a href="https://support.rootiest.dev/new?category=privacy">support.rootiest.dev/new?category=privacy</a>.</p>
