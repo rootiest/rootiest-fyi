@@ -117,14 +117,6 @@ sites:
     category: Shares
     order: 10
 
-  - label: share
-    url: https://share.rootiest.fyi
-    title: Shared files
-    description: Share links from Rootiest Files open here. Members can also sign in to reach their own files.
-    icon: icons.rootiest.fyi/color/rootiest-files.svg
-    category: Shares
-    order: 20
-
   - label: status
     url: https://status.rootiest.dev
     title: Service status
